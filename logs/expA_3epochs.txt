@@ -1,0 +1,13 @@
+Parameters: 162,419,712
+Ep 1 (Step 000000): Train loss 9.781, Val loss 9.933
+Ep 1 (Step 000005): Train loss 8.111, Val loss 8.339
+Every effort moves you,,,,,,,,,,,,.                                     
+Ep 2 (Step 000010): Train loss 6.661, Val loss 7.048
+Ep 2 (Step 000015): Train loss 5.961, Val loss 6.616
+Every effort moves you, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,, and, and,
+Ep 3 (Step 000020): Train loss 5.726, Val loss 6.600
+Ep 3 (Step 000025): Train loss 5.201, Val loss 6.348
+Every effort moves you, and I had been.                                            
+Training completed in 1.30 minutes.
+Saved plot -> D:\LLM from Scratch\outputs\day28_loss.png
+Saved -> D:\LLM from Scratch\models\day28_gpt_verdict.pth
