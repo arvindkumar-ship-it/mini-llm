@@ -1,9 +1,8 @@
 # Step 6 — Generation: top-k and temperature
 
-Video: https://www.youtube.com/watch?v=EhU32O7DkA4
 Code: `generate.py`
 
-## What the lecture covered
+## What this step covers
 Temperature recap → What is top-k sampling → Coding top-k → Merging temperature + top-k → Coding the combined version → Testing on a demo → Role of decoding strategies in reducing overfitting
 
 ## Key concepts

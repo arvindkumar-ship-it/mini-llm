@@ -1,9 +1,8 @@
 # Step 4 — Loss: how wrong is the untrained model?
 
-Video: https://www.youtube.com/watch?v=7TKCrt--bWI
 Code: `loss.py` · final: `llm/training.py` (`calc_loss_batch`)
 
-## What the lecture covered
+## What this step covers
 Objectives → Inputs and targets → Model outputs → Coding outputs → Cross-entropy loss in LLMs → Coding cross-entropy → Perplexity → Recap
 
 ## Key concepts

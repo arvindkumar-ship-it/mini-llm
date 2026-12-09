@@ -1,9 +1,8 @@
 # Step 1 — Tokenizer: Byte Pair Encoding
 
-Video: https://www.youtube.com/watch?v=fKd8s29e-l4
 Code: `tokenizer.py` · library: https://github.com/openai/tiktoken
 
-## What the lecture covered
+## What this step covers
 Why we need BPE → Word and character level tokenizers → Sub-word tokenization → BPE algorithm → BPE for LLMs → Practical demonstration → Implementing BPE in Python (tiktoken) → Key takeaways
 
 ## Key concepts

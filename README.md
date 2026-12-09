@@ -71,7 +71,6 @@ They are lines 17, 55 and 119 of the book.
 
 ## Credits
 
-- Course: [Building LLMs from scratch](https://www.youtube.com/playlist?list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu), Vizuara
 - Book: *Build a Large Language Model (From Scratch)* by Sebastian Raschka (Manning).
   The code follows its [reference implementation](https://github.com/rasbt/LLMs-from-scratch) (Apache License 2.0).
 - Data: *The Verdict*, Edith Wharton (1908, public domain), as distributed with the book's repository.

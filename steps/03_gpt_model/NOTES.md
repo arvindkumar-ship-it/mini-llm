@@ -1,9 +1,8 @@
 # Step 3 — The GPT-2 model (162M parameters)
 
-Video: https://www.youtube.com/watch?v=G3-JgHckzjw
 Code: `gpt_model.py` · final: `llm/model.py` (`GPTModel`)
 
-## What the lecture covered
+## What this step covers
 Bird's eye view of GPT-2 → Token, positional & input embeddings → Dropout → The 8 steps of the transformer block → Final LayerNorm → Output layer → Coding the whole GPT-2 → Testing → Parameter & memory calculations → Summary
 
 ## Key concepts

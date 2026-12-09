@@ -1,9 +1,8 @@
 # Step 5 — Pretraining loop
 
-Video: https://www.youtube.com/watch?v=Zxf-34voZss
 Code: `pretrain.py` · final: `llm/training.py` (`train_model_simple`)
 
-## What the lecture covered
+## What this step covers
 Loss function recap → The pretraining loop → Measuring parameters (~160M) → Coding the loop → Pretraining on our dataset → Analysing results → Overfitting → Next steps
 
 ## The loop (8 steps)

@@ -1,9 +1,8 @@
 # Step 2 — Data loader: input/target pairs
 
-Video: https://www.youtube.com/watch?v=iQZFH8dr2yI
 Code: `data_loader.py` · final: `llm/data.py`
 
-## What the lecture covered
+## What this step covers
 What are input-target pairs → Coding them → Context size → Creating a DataLoader → Implementing it → Batch size & parallel computing → Stride → Effect of larger batch size → Recap
 
 ## Key concepts
