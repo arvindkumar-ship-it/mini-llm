@@ -1,0 +1,20 @@
+# instruct_generate  2026-12-11 01:16  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+answering test set:   0%|          | 0/110 [00:00<?, ?it/s]answering test set:   3%|2         | 3/110 [00:10<06:26,  3.61s/it]answering test set:   6%|6         | 7/110 [00:22<05:33,  3.23s/it]answering test set:  11%|#         | 12/110 [00:35<04:34,  2.80s/it]answering test set:  15%|#5        | 17/110 [00:45<03:50,  2.47s/it]answering test set:  20%|##        | 22/110 [00:57<03:32,  2.42s/it]answering test set:  20%|##        | 22/110 [01:10<03:32,  2.42s/it]answering test set:  25%|##4       | 27/110 [01:11<03:35,  2.59s/it]answering test set:  29%|##9       | 32/110 [01:25<03:27,  2.65s/it]answering test set:  33%|###2      | 36/110 [01:37<03:21,  2.72s/it]answering test set:  37%|###7      | 41/110 [01:48<02:56,  2.56s/it]answering test set:  37%|###7      | 41/110 [02:00<02:56,  2.56s/it]answering test set:  41%|####      | 45/110 [02:00<02:55,  2.70s/it]answering test set:  41%|####      | 45/110 [02:20<02:55,  2.70s/it]answering test set:  45%|####5     | 50/110 [02:33<03:58,  3.98s/it]answering test set:  45%|####5     | 50/110 [02:50<03:58,  3.98s/it]answering test set:  48%|####8     | 53/110 [04:26<10:48, 11.38s/it]answering test set:  51%|#####     | 56/110 [04:38<08:39,  9.61s/it]answering test set:  55%|#####4    | 60/110 [04:49<06:13,  7.47s/it]answering test set:  58%|#####8    | 64/110 [04:59<04:33,  5.95s/it]answering test set:  58%|#####8    | 64/110 [05:10<04:33,  5.95s/it]answering test set:  62%|######1   | 68/110 [05:11<03:31,  5.03s/it]answering test set:  65%|######5   | 72/110 [05:21<02:43,  4.31s/it]answering test set:  65%|######5   | 72/110 [05:40<02:43,  4.31s/it]answering test set:  66%|######6   | 73/110 [07:08<08:49, 14.30s/it]answering test set:  69%|######9   | 76/110 [07:18<06:16, 11.08s/it]answering test set:  73%|#######2  | 80/110 [07:29<04:01,  8.04s/it]answering test set:  73%|#######2  | 80/110 [07:40<04:01,  8.04s/it]answering test set:  76%|#######6  | 84/110 [07:41<02:46,  6.40s/it]answering test set:  80%|########  | 88/110 [07:55<01:59,  5.44s/it]answering test set:  85%|########4 | 93/110 [08:08<01:14,  4.36s/it]answering test set:  85%|########4 | 93/110 [08:20<01:14,  4.36s/it]answering test set:  89%|########9 | 98/110 [08:20<00:44,  3.74s/it]answering test set:  89%|########9 | 98/110 [08:40<00:44,  3.74s/it]answering test set:  92%|#########1| 101/110 [08:41<00:39,  4.43s/it]answering test set:  95%|#########5| 105/110 [08:59<00:22,  4.47s/it]answering test set:  99%|#########9| 109/110 [09:09<00:03,  3.90s/it]answering test set: 100%|##########| 110/110 [09:12<00:00,  5.03s/it]
+
+110 answers in 9.2 min -> logs/instruct_test_responses.json
+
+Rewrite the sentence using a simile.
+
+### Input:
+The car is very fast.
+  expected: The car is as fast as lightning.
+  model   : The car is as fast as a cheetah.
+
+What type of cloud is typically associated with thunderstorms?
+  expected: The type of cloud typically associated with thunderstorms is cumulonimbus.
+  model   : A thunderstorm is a region of intense, fast-moving, and intense precipitation that typically produces thunderstorms.
+
+Name the author of 'Pride and Prejudice'.
+  expected: Jane Austen.
+  model   : The author of 'Pride and Prejudice' is Jane Austen.
+# done in 9.26 min  ->  logs/instruct_generate.txt
