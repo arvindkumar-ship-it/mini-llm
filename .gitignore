@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 models/
 outputs/
+# downloaded by steps/08_spam_classifier/prepare_data.py
+data/sms_spam/*
+!data/sms_spam/my_messages.csv

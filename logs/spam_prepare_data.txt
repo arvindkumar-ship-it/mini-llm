@@ -1,0 +1,24 @@
+# spam_prepare_data  2026-12-10 15:14  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+downloaded https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip
+
+raw dataset: 5,572 messages
+Label
+ham     4825
+spam     747
+
+balanced (ham undersampled): 1,494 messages
+Label
+ham     747
+spam    747
+train       1045 messages  (517 spam)  -> data/sms_spam/train.csv
+validation   149 messages  (79 spam)  -> data/sms_spam/validation.csv
+test         300 messages  (151 spam)  -> data/sms_spam/test.csv
+
+tokens per message (train): min 2, median 32, max 120  -> every message is padded to 120 with <|endoftext|> (50256)
+
+examples:
+  [spam] Reminder: You have not downloaded the content you have already paid for. Goto http://doit. mymoby. tv/ to coll
+  [spam] Got what it takes 2 take part in the WRC Rally in Oz? U can with Lucozade Energy! Text RALLY LE to 61200 (25p)
+  [ham ] Dude how do you like the buff wind.
+  [ham ] Tessy..pls do me a favor. Pls convey my birthday wishes to Nimya..pls dnt forget it. Today is her birthday Shi
+# done in 0.03 min  ->  logs/spam_prepare_data.txt
