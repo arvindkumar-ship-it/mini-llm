@@ -1,0 +1,27 @@
+# spam_random_last_block  2026-12-10 15:49  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+base=random  train=last_block  |  1045 / 149 / 300 messages, padded to 120 tokens  |  130 batches of 8 per epoch
+parameters: 124,441,346  |  trainable: 7,090,946 (5.70%)
+accuracy before fine-tuning: train 50.48%  val 46.98%  test 49.67%
+Ep 1 (Step 000000): Train loss 1.038, Val loss 0.958
+Ep 1 (Step 000050): Train loss 0.374, Val loss 0.390
+Ep 1 (Step 000100): Train loss 0.272, Val loss 0.422
+Training accuracy: 85.00% | Validation accuracy: 85.00%
+Ep 2 (Step 000150): Train loss 0.472, Val loss 0.328
+Ep 2 (Step 000200): Train loss 0.152, Val loss 0.230
+Ep 2 (Step 000250): Train loss 0.213, Val loss 0.273
+Training accuracy: 95.00% | Validation accuracy: 85.00%
+Ep 3 (Step 000300): Train loss 0.117, Val loss 0.309
+Ep 3 (Step 000350): Train loss 0.149, Val loss 0.184
+Training accuracy: 95.00% | Validation accuracy: 85.00%
+Ep 4 (Step 000400): Train loss 0.025, Val loss 0.181
+Ep 4 (Step 000450): Train loss 0.015, Val loss 0.233
+Ep 4 (Step 000500): Train loss 0.015, Val loss 0.215
+Training accuracy: 97.50% | Validation accuracy: 82.50%
+Ep 5 (Step 000550): Train loss 0.025, Val loss 0.139
+Ep 5 (Step 000600): Train loss 0.005, Val loss 0.185
+Training accuracy: 100.00% | Validation accuracy: 87.50%
+training took 10.08 min
+accuracy after fine-tuning (all batches): train 100.00%  val 92.62%  test 94.00%
+test loss: 0.234
+saved models/spam_random_last_block.pth, logs/spam_random_last_block_curves.png, logs/spam_random_last_block.json
+# done in 14.21 min  ->  logs/spam_random_last_block.txt
