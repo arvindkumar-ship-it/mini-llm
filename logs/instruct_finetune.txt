@@ -1,0 +1,78 @@
+# instruct_finetune  2026-12-11 00:45  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+train 935 examples (116 batches of 8)  |  validation 55
+batch size 8  |  training the last 12 of 24 blocks  |  trainable parameters: 202,619,904 of 406,286,336 (50%)
+loss before fine-tuning: train 3.839, validation 3.762
+
+Ep 1 (Step 000000): Train loss 3.123, Val loss 3.065
+Ep 1 (Step 000005): Train loss 1.541, Val loss 1.491
+Ep 1 (Step 000010): Train loss 1.075, Val loss 1.135
+Ep 1 (Step 000015): Train loss 0.985, Val loss 1.036
+Ep 1 (Step 000020): Train loss 0.874, Val loss 0.977
+Ep 1 (Step 000025): Train loss 0.856, Val loss 0.937
+Ep 1 (Step 000030): Train loss 0.891, Val loss 0.916
+Ep 1 (Step 000035): Train loss 0.790, Val loss 0.887
+Ep 1 (Step 000040): Train loss 0.754, Val loss 0.868
+Ep 1 (Step 000045): Train loss 0.700, Val loss 0.857
+Ep 1 (Step 000050): Train loss 0.750, Val loss 0.841
+Ep 1 (Step 000055): Train loss 0.843, Val loss 0.824
+Ep 1 (Step 000060): Train loss 0.796, Val loss 0.809
+Ep 1 (Step 000065): Train loss 0.714, Val loss 0.790
+Ep 1 (Step 000070): Train loss 0.617, Val loss 0.781
+Ep 1 (Step 000075): Train loss 0.630, Val loss 0.779
+Ep 1 (Step 000080): Train loss 0.672, Val loss 0.776
+Ep 1 (Step 000085): Train loss 0.574, Val loss 0.761
+Ep 1 (Step 000090): Train loss 0.619, Val loss 0.745
+Ep 1 (Step 000095): Train loss 0.566, Val loss 0.737
+Ep 1 (Step 000100): Train loss 0.551, Val loss 0.731
+Ep 1 (Step 000105): Train loss 0.624, Val loss 0.726
+Ep 1 (Step 000110): Train loss 0.642, Val loss 0.718
+Ep 1 (Step 000115): Train loss 0.578, Val loss 0.710
+Below is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: Convert the active sentence to passive: 'The chef cooks the meal every day.'  ### Response: The chef cooks the meal every day.<|endoftext|>The following is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: The following is an instruction that describes a task.
+Ep 2 (Step 000120): Train loss 0.506, Val loss 0.713
+Ep 2 (Step 000125): Train loss 0.511, Val loss 0.727
+Ep 2 (Step 000130): Train loss 0.514, Val loss 0.721
+Ep 2 (Step 000135): Train loss 0.460, Val loss 0.721
+Ep 2 (Step 000140): Train loss 0.462, Val loss 0.718
+Ep 2 (Step 000145): Train loss 0.429, Val loss 0.717
+Ep 2 (Step 000150): Train loss 0.434, Val loss 0.708
+Ep 2 (Step 000155): Train loss 0.476, Val loss 0.706
+Ep 2 (Step 000160): Train loss 0.474, Val loss 0.710
+Ep 2 (Step 000165): Train loss 0.432, Val loss 0.707
+Ep 2 (Step 000170): Train loss 0.382, Val loss 0.703
+Ep 2 (Step 000175): Train loss 0.395, Val loss 0.694
+Ep 2 (Step 000180): Train loss 0.440, Val loss 0.677
+Ep 2 (Step 000185): Train loss 0.459, Val loss 0.675
+Ep 2 (Step 000190): Train loss 0.382, Val loss 0.671
+Ep 2 (Step 000195): Train loss 0.377, Val loss 0.661
+Ep 2 (Step 000200): Train loss 0.344, Val loss 0.656
+Ep 2 (Step 000205): Train loss 0.390, Val loss 0.651
+Ep 2 (Step 000210): Train loss 0.415, Val loss 0.650
+Ep 2 (Step 000215): Train loss 0.450, Val loss 0.654
+Ep 2 (Step 000220): Train loss 0.322, Val loss 0.661
+Ep 2 (Step 000225): Train loss 0.380, Val loss 0.661
+Ep 2 (Step 000230): Train loss 0.329, Val loss 0.657
+Below is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: Convert the active sentence to passive: 'The chef cooks the meal every day.'  ### Response: The meal is prepared every day by the chef.<|endoftext|>The following is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: What is the capital of the United Kingdom
+
+training took 23.89 min
+saved gpt2_355M_instruct.pth (1,646 MB)
+
+AFTER instruction fine-tuning (same 3 validation examples, greedy):
+
+Convert the active sentence to passive: 'The chef cooks the meal every day.'
+  expected  : The meal is cooked by the chef every day.
+  fine-tuned: 'The meal is prepared every day by the chef.'
+
+Classify an input string as either a noun or a verb.
+
+### Input:
+Dance
+  expected  : 'Dance' can be classified as a verb.
+  fine-tuned: 'Dance.'
+
+Rewrite the sentence using a metaphor.
+
+### Input:
+The book is very interesting.
+  expected  : The book is a page-turner.
+  fine-tuned: 'The book is a book.'
+# done in 24.30 min  ->  logs/instruct_finetune.txt
