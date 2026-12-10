@@ -1,0 +1,18 @@
+# inspect_checkpoint  2026-12-10 12:31  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+mini_gpt_verdict.pth: 1,861.9 MB on disk, keys ['model_state_dict', 'optimizer_state_dict']
+  model weights             622.6 MB   33.4%
+  AdamW exp_avg (m)         619.6 MB   33.3%
+  AdamW exp_avg_sq (v)      619.6 MB   33.3%
+tensors in state_dict: 173 (12 causal-mask buffers + 161 trained)  |  tracked by AdamW: 161
+trainable parameters: 162,419,712
+AdamW step: 90  lr=0.0004  betas=(0.9, 0.999)  weight_decay=0.1
+
+reloaded model, greedy:
+  Every effort moves you know," was one of the axioms he laid down across the Sevres and silver of an exquisitely appointed luncheon-table, when, on a later day, I had again run over from Monte Carlo; and Mrs. Gis
+same as epoch-10 line in logs/run1_10epochs.txt: True
+
+mini_gpt_verdict_weights.pth: 622.6 MB (33.4% of the checkpoint)
+load time: 0.7 s full checkpoint vs 0.3 s weights only
+tensors identical: True  |  logits identical: True
+optimizer state restored, next step would be 91
+# done in 0.13 min  ->  logs/inspect_checkpoint.txt
