@@ -1,3 +1,8 @@
 torch>=2.2
 tiktoken>=0.5
 matplotlib
+numpy
+requests
+tqdm
+# only for steps/07_pretrained_gpt2/load_openai_gpt2.py (reads OpenAI's TensorFlow checkpoint):
+# tensorflow>=2.15
