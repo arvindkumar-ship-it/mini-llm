@@ -1,0 +1,45 @@
+# compare_with_gpt2  2026-12-10 14:07  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+
+### A. same prompt
+Prompt: 'Every effort moves you'
+  [mini (mine)   ] know," was one of the axioms he laid down across the Sevres and silver of an exquisitely appointed luncheon-table, when, on a later day, I had again run over from Monte Carlo; and Mrs. Gis
+                   longest stretch found in The Verdict: 184 chars  -> "," was one of the axioms he laid down across the Sevres and silver of ..."
+  [GPT-2 (OpenAI)] forward.  The first step is to understand the importance of your work.  The second step is to understand the importance of your work.  The third step is to understand the importance of your work.  The fourth step is
+                   longest stretch found in The Verdict: 15 chars
+
+### B1. not from the book
+Prompt: 'The capital of France is'
+  [mini (mine)   ] to work on--forming, as it were, so inevitably the background of the house."
+                   longest stretch found in The Verdict: 65 chars  -> "to work on--forming, as it were, so inevitably the background of ..."
+  [GPT-2 (OpenAI)] the capital of the French Republic, and the capital of the French Republic is the capital of the French
+                   longest stretch found in The Verdict: 9 chars
+
+### B2. not from the book
+Prompt: 'Machine learning is'
+  [mini (mine)   ] so that he chucked his pictures too? I haven't seen a single one in the house."
+                   longest stretch found in The Verdict: 72 chars  -> " he chucked his pictures too? I haven't seen a single one in the house..."
+  [GPT-2 (OpenAI)] a very powerful tool for learning about the world around us. It's a tool that can help us
+                   longest stretch found in The Verdict: 11 chars
+
+### B3. not from the book
+Prompt: 'Once upon a time, there was a'
+  [mini (mine)   ] little: "strongly--I told Mrs.  "Once, when I looked up,
+                   longest stretch found in The Verdict: 26 chars
+  [GPT-2 (OpenAI)] man who was a man of great wealth and power. He was a man of great wealth and power
+                   longest stretch found in The Verdict: 9 chars
+
+### C. first half of line 17 of The Verdict
+Prompt: '"Money\'s only excuse is to put beauty into circulation," was one of the axioms'
+  [mini (mine)   ] he had been reared in an awful simpleton, you know, when, on a later day, one might put it, had been the man
+                   longest stretch found in The Verdict: 36 chars  -> ", one might put it, had been the man..."
+  [GPT-2 (OpenAI)] of the "Money's only excuse is to put beauty into circulation."  The idea that money is a "money machine" is a common one
+                   longest stretch found in The Verdict: 55 chars  -> " "Money's only excuse is to put beauty into circulation..."  (it is the prompt repeated)
+
+### D. loss (lower is better), perplexity = e^loss in brackets
+  dataset                                                     mini             GPT-2
+  Verdict train (mini saw it 10x)                   0.298 (      1)    3.755 (    43)
+  Verdict validation (mini never trained on it)     6.526 (    683)    3.560 (    35)
+  Fresh text: my own blog intro (Dec 2026)          8.308 (  4,058)    3.444 (    31)
+
+chart -> logs/compare_with_gpt2_loss.png
+# done in 0.43 min  ->  logs/compare_with_gpt2.txt

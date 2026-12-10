@@ -1,0 +1,66 @@
+{
+  "mini (mine)": {
+    "A. same prompt": {
+      "output": " know,\" was one of the axioms he laid down across the Sevres and silver of an exquisitely appointed luncheon-table, when, on a later day, I had again run over from Monte Carlo; and Mrs. Gis",
+      "longest_copy_chars": 184,
+      "copy_is_prompt_echo": false
+    },
+    "B1. not from the book": {
+      "output": " to work on--forming, as it were, so inevitably the background of the house.\"  ",
+      "longest_copy_chars": 65,
+      "copy_is_prompt_echo": false
+    },
+    "B2. not from the book": {
+      "output": " so that he chucked his pictures too? I haven't seen a single one in the house.\"",
+      "longest_copy_chars": 72,
+      "copy_is_prompt_echo": false
+    },
+    "B3. not from the book": {
+      "output": " little: \"strongly--I told Mrs.  \"Once, when I looked up,",
+      "longest_copy_chars": 26,
+      "copy_is_prompt_echo": false
+    },
+    "C. first half of line 17 of The Verdict": {
+      "output": " he had been reared in an awful simpleton, you know, when, on a later day, one might put it, had been the man",
+      "longest_copy_chars": 36,
+      "copy_is_prompt_echo": false
+    },
+    "loss": {
+      "Verdict train (mini saw it 10x)": 0.2976510723431905,
+      "Verdict validation (mini never trained on it)": 6.52640438079834,
+      "Fresh text: my own blog intro (Dec 2026)": 8.308438301086426
+    }
+  },
+  "GPT-2 (OpenAI)": {
+    "A. same prompt": {
+      "output": " forward.  The first step is to understand the importance of your work.  The second step is to understand the importance of your work.  The third step is to understand the importance of your work.  The fourth step is",
+      "longest_copy_chars": 15,
+      "copy_is_prompt_echo": false
+    },
+    "B1. not from the book": {
+      "output": " the capital of the French Republic, and the capital of the French Republic is the capital of the French",
+      "longest_copy_chars": 9,
+      "copy_is_prompt_echo": false
+    },
+    "B2. not from the book": {
+      "output": " a very powerful tool for learning about the world around us. It's a tool that can help us",
+      "longest_copy_chars": 11,
+      "copy_is_prompt_echo": false
+    },
+    "B3. not from the book": {
+      "output": " man who was a man of great wealth and power. He was a man of great wealth and power",
+      "longest_copy_chars": 9,
+      "copy_is_prompt_echo": false
+    },
+    "C. first half of line 17 of The Verdict": {
+      "output": " of the \"Money's only excuse is to put beauty into circulation.\"  The idea that money is a \"money machine\" is a common one",
+      "longest_copy_chars": 55,
+      "copy_is_prompt_echo": true
+    },
+    "loss": {
+      "Verdict train (mini saw it 10x)": 3.7547491126590304,
+      "Verdict validation (mini never trained on it)": 3.5596203804016113,
+      "Fresh text: my own blog intro (Dec 2026)": 3.4438703060150146
+    }
+  }
+}
