@@ -18,6 +18,16 @@ pip install -r requirements.txt
 
 python steps/05_pretraining/pretrain.py     # train (10 epochs, ~4-5 min on CPU)
 python steps/06_generation/generate.py      # generate with the trained model
+
+# step 7: inspect the checkpoint, load OpenAI's GPT-2 (needs: pip install tensorflow), compare
+python steps/07_pretrained_gpt2/inspect_checkpoint.py
+python steps/07_pretrained_gpt2/load_openai_gpt2.py
+python steps/07_pretrained_gpt2/compare_with_gpt2.py
+
+# step 8: fine-tune GPT-2 as an SMS spam classifier (~12-14 min per run on CPU)
+python steps/08_spam_classifier/prepare_data.py
+python steps/08_spam_classifier/finetune_spam.py --base gpt2 --train last_block
+python steps/08_spam_classifier/compare_runs.py
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -45,7 +55,9 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/04_loss` | Cross-entropy loss and perplexity of the untrained model (10.79, ~48.7k) |
 | `steps/05_pretraining` | The training loop |
 | `steps/06_generation` | Text generation with top-k and temperature |
-| `llm/` | The model code the scripts share: data, attention, model, training |
+| `steps/07_pretrained_gpt2` | What's inside a checkpoint, loading OpenAI's GPT-2 weights, my model vs GPT-2 |
+| `steps/08_spam_classifier` | Fine-tuning GPT-2 into a spam / not-spam classifier, and what changes with the starting weights |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -60,6 +72,12 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | A: 7 epochs | `pretrain.py --epochs 7` | best val 6.134; story-like but not copied | `logs/expA_7epochs.txt` |
 | B: learning rate x10 | `pretrain.py --lr 0.004` | train 5.687, val 7.451; "the the the..." | `logs/expB_lr_0.004.txt` |
 | C: temperature 0.1 / 1.4 / 3.0 | `generate.py --temperature 0.1` | recites line 17 / new text / falls apart | in the blog post |
+| Checkpoint anatomy | `inspect_checkpoint.py` | 1,861.9 MB = 622.6 MB weights + 2 x 619.6 MB AdamW state; reload is bit-identical | `logs/inspect_checkpoint.txt` |
+| OpenAI GPT-2 in my class | `load_openai_gpt2.py` | 124,439,808 unique params; "Every effort moves you forward." | `logs/load_openai_gpt2.txt` |
+| Mine vs GPT-2 | `compare_with_gpt2.py` | loss on unseen text: 8.308 (mine) vs 3.444 (GPT-2) | `logs/compare_with_gpt2.txt` |
+| Spam classifier | `finetune_spam.py --base gpt2 --train last_block` | test accuracy 95.67% (matches the book) | `logs/spam_gpt2_last_block.txt` |
+| Does pretraining matter? | `--base random` / `--base mini` | 94.00% / 92.00% with the same recipe | `logs/spam_random_last_block.txt`, `logs/spam_mini_last_block.txt` |
+| Head only, padding side | `--train head`, `--pad left` | GPT-2 80.67% -> 89.33% by moving the padding; random 83.67% | `logs/spam_compare_runs.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 
@@ -74,3 +92,5 @@ They are lines 17, 55 and 119 of the book.
 - Book: *Build a Large Language Model (From Scratch)* by Sebastian Raschka (Manning).
   The code follows its [reference implementation](https://github.com/rasbt/LLMs-from-scratch) (Apache License 2.0).
 - Data: *The Verdict*, Edith Wharton (1908, public domain), as distributed with the book's repository.
+- Data: [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), Almeida and Hidalgo,
+  UCI Machine Learning Repository (CC BY 4.0). Downloaded by `prepare_data.py`, not stored in this repo.
