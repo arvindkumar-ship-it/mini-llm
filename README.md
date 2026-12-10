@@ -28,6 +28,13 @@ python steps/07_pretrained_gpt2/compare_with_gpt2.py
 python steps/08_spam_classifier/prepare_data.py
 python steps/08_spam_classifier/finetune_spam.py --base gpt2 --train last_block
 python steps/08_spam_classifier/compare_runs.py
+
+# step 9: instruction fine-tuning GPT-2 medium (355M); needs ~7 GB free RAM
+python steps/09_instruction_finetuning/prepare_data.py
+python steps/09_instruction_finetuning/load_gpt2_medium.py                    # downloads 1.4 GB
+python steps/09_instruction_finetuning/finetune_instructions.py --train_blocks 12   # ~24 min on CPU
+python steps/09_instruction_finetuning/generate_responses.py                  # answers the 110 test instructions
+python steps/09_instruction_finetuning/score_with_ollama.py                   # Llama 3 grades them (needs Ollama)
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -57,7 +64,8 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/06_generation` | Text generation with top-k and temperature |
 | `steps/07_pretrained_gpt2` | What's inside a checkpoint, loading OpenAI's GPT-2 weights, my model vs GPT-2 |
 | `steps/08_spam_classifier` | Fine-tuning GPT-2 into a spam / not-spam classifier, and what changes with the starting weights |
-| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, run logs |
+| `steps/09_instruction_finetuning` | Teaching GPT-2 medium (355M) to follow instructions, then grading its answers with Llama 3 |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -78,6 +86,8 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | Spam classifier | `finetune_spam.py --base gpt2 --train last_block` | test accuracy 95.67% (matches the book) | `logs/spam_gpt2_last_block.txt` |
 | Does pretraining matter? | `--base random` / `--base mini` | 94.00% / 92.00% with the same recipe | `logs/spam_random_last_block.txt`, `logs/spam_mini_last_block.txt` |
 | Head only, padding side | `--train head`, `--pad left` | GPT-2 80.67% -> 89.33% by moving the padding; random 83.67% | `logs/spam_compare_runs.txt` |
+| Instruction fine-tuning | `finetune_instructions.py --train_blocks 12` | GPT-2 medium, last 12 of 24 blocks; val loss 3.762 -> 0.657 in 23.9 min | `logs/instruct_finetune.txt` |
+| Grading the answers | `score_with_ollama.py` | Llama 3 average 42.15 / 100 on 109 of 110 test answers; median 20 | `logs/instruct_scores.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 
@@ -94,3 +104,6 @@ They are lines 17, 55 and 119 of the book.
 - Data: *The Verdict*, Edith Wharton (1908, public domain), as distributed with the book's repository.
 - Data: [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), Almeida and Hidalgo,
   UCI Machine Learning Repository (CC BY 4.0). Downloaded by `prepare_data.py`, not stored in this repo.
+- Data: the 1,100-example instruction dataset from the book's repository (Apache License 2.0).
+  Downloaded by `steps/09_instruction_finetuning/prepare_data.py`.
+- Judge: Meta Llama 3 8B, run locally with [Ollama](https://ollama.com).
