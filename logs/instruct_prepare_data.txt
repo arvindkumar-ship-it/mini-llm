@@ -1,0 +1,30 @@
+# instruct_prepare_data  2026-12-10 23:07  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+1,100 examples  |  train 935  test 110  validation 55
+with an '### Input' part: 325  |  instruction only: 775
+
+one training example as the model sees it:
+------------------------------------------------------------
+Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+### Instruction:
+Identify the correct spelling of the following word.
+
+### Input:
+Ocassion
+
+### Response:
+The correct spelling is 'Occasion.'
+------------------------------------------------------------
+
+tokens per training example: min 40, median 56, max 91
+
+collate on a toy batch [[0,1,2,3,4], [5,6], [7,8,9]]:
+inputs:
+ tensor([[    0,     1,     2,     3,     4],
+        [    5,     6, 50256, 50256, 50256],
+        [    7,     8,     9, 50256, 50256]])
+targets (shifted by one; extra padding = -100, ignored by the loss):
+ tensor([[    1,     2,     3,     4, 50256],
+        [    6, 50256,  -100,  -100,  -100],
+        [    8,     9, 50256,  -100,  -100]])
+# done in 0.36 min  ->  logs/instruct_prepare_data.txt
