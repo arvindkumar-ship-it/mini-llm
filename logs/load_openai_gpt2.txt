@@ -1,0 +1,19 @@
+# load_openai_gpt2  2026-12-10 14:05  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\checkpoint
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\encoder.json
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\hparams.json
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\model.ckpt.data-00000-of-00001
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\model.ckpt.index
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\model.ckpt.meta
+File already exists and is up-to-date: D:\LLM from Scratch\mini-llm\models\gpt2\124M\vocab.bpe
+read checkpoint in 17.8 s  |  hparams: {'n_vocab': 50257, 'n_ctx': 1024, 'n_embd': 768, 'n_head': 12, 'n_layer': 12}
+keys: ['blocks', 'b', 'g', 'wpe', 'wte']  |  blocks: 12  |  wte (50257, 768)  wpe (1024, 768)  |  c_attn.w (768, 2304)
+
+config: {'vocab_size': 50257, 'context_length': 1024, 'drop_rate': 0.0, 'qkv_bias': True, 'emb_dim': 768, 'n_layers': 12, 'n_heads': 12}
+random weights   : Every effort moves youarcity warrQu motivateYS Coreints kernel 220redited Tooth m BLACK econom soloador CostPaTesformation Chow metabolism congratTime operation
+OpenAI weights   : Every effort moves you forward.  The first step is to understand the importance of your work.  The second step is to understand the
+top_k=50, T=1.5  : Every effort moves you toward finding an ideal new way to practice something!  What makes us want to be on top of that?  
+
+parameters: 163,037,184  |  out_head == tok_emb: True  |  unique: 124,439,808
+saved gpt2_124M.pth (670.0 MB)
+# done in 0.38 min  ->  logs/load_openai_gpt2.txt
