@@ -1,0 +1,13 @@
+# lora_compare  2026-12-12 00:15  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+SPAM CLASSIFIER (GPT-2 124M)
+recipe                              trainable         test acc      minutes     peak RAM    
+step 8: last block + head           7,090,946         95.67%        9.9         not measured
+part 5: LoRA r=16 everywhere        2,666,528         97.00%        19.9        2.02 GB     
+
+INSTRUCTION FINE-TUNING (GPT-2 medium 355M, 2 epochs, same data and seed)
+recipe                              trainable       val loss    minutes     peak RAM      judge avg / med 
+step 9: last 12 of 24 blocks        202,619,904     0.657       23.9        not measured  42.15 / 20      
+part 5: LoRA r=16 all 24 blocks     7,898,384       0.654       24.5        4.60 GB       46.80 / 37      
+
+chart -> logs/lora_compare.png
+# done in 0.03 min  ->  logs/lora_compare.txt

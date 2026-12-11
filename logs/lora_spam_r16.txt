@@ -1,0 +1,29 @@
+# lora_spam_r16  2026-12-11 23:02  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 1.6 GB
+LoRA rank=16 alpha=16  pad=right  |  1045 / 149 / 300 messages, padded to 120 tokens
+parameters: 124,441,346 original (all frozen)  +  2,666,528 LoRA  =  127,107,874
+trainable: 2,666,528 (2.14% of the original model)  |  step 8 last_block trained 7,090,946
+accuracy before fine-tuning: train 49.52%  val 53.02%  test 50.33%
+Ep 1 (Step 000000): Train loss 3.651, Val loss 3.301
+Ep 1 (Step 000050): Train loss 0.274, Val loss 0.259
+Ep 1 (Step 000100): Train loss 0.090, Val loss 0.241
+Training accuracy: 97.50% | Validation accuracy: 100.00%
+Ep 2 (Step 000150): Train loss 0.238, Val loss 0.026
+Ep 2 (Step 000200): Train loss 0.056, Val loss 0.142
+Ep 2 (Step 000250): Train loss 0.090, Val loss 0.279
+Training accuracy: 100.00% | Validation accuracy: 92.50%
+Ep 3 (Step 000300): Train loss 0.159, Val loss 0.133
+Ep 3 (Step 000350): Train loss 0.117, Val loss 0.249
+Training accuracy: 95.00% | Validation accuracy: 90.00%
+Ep 4 (Step 000400): Train loss 0.015, Val loss 0.089
+Ep 4 (Step 000450): Train loss 0.048, Val loss 0.123
+Ep 4 (Step 000500): Train loss 0.063, Val loss 0.241
+Training accuracy: 100.00% | Validation accuracy: 92.50%
+Ep 5 (Step 000550): Train loss 0.108, Val loss 0.379
+Ep 5 (Step 000600): Train loss 0.044, Val loss 0.088
+Training accuracy: 100.00% | Validation accuracy: 97.50%
+training took 19.87 min  |  peak RAM of this process: 2.02 GB
+accuracy after fine-tuning (all batches): train 99.52%  val 98.66%  test 97.00%
+test loss: 0.098
+saved lora_spam_r16.pth: LoRA weights + head only, 10.2 MB (step 8 saved the whole model, ~523 MB)
+# done in 24.34 min  ->  logs/lora_spam_r16.txt

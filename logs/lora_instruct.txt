@@ -1,0 +1,82 @@
+# lora_instruct  2026-12-11 23:32  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 7.8 GB
+train 935 examples (116 batches of 8)  |  validation 55
+LoRA rank=16 alpha=16 on every Linear in all 24 blocks + output head
+trainable parameters: 7,898,384 (1.94% of 406,286,336)
+step 9 (last 12 blocks unfrozen) trained 202,619,904  ->  26x more than LoRA
+gradients + AdamW state for trainable params: LoRA 90 MB  vs  step 9 2,319 MB
+loss before fine-tuning: train 3.742, validation 3.762
+
+Ep 1 (Step 000000): Train loss 2.529, Val loss 2.537
+Ep 1 (Step 000005): Train loss 1.227, Val loss 1.132
+Ep 1 (Step 000010): Train loss 0.902, Val loss 0.998
+Ep 1 (Step 000015): Train loss 0.884, Val loss 0.972
+Ep 1 (Step 000020): Train loss 0.806, Val loss 0.928
+Ep 1 (Step 000025): Train loss 0.780, Val loss 0.897
+Ep 1 (Step 000030): Train loss 0.815, Val loss 0.866
+Ep 1 (Step 000035): Train loss 0.744, Val loss 0.835
+Ep 1 (Step 000040): Train loss 0.705, Val loss 0.834
+Ep 1 (Step 000045): Train loss 0.654, Val loss 0.814
+Ep 1 (Step 000050): Train loss 0.706, Val loss 0.808
+Ep 1 (Step 000055): Train loss 0.782, Val loss 0.782
+Ep 1 (Step 000060): Train loss 0.757, Val loss 0.763
+Ep 1 (Step 000065): Train loss 0.668, Val loss 0.752
+Ep 1 (Step 000070): Train loss 0.564, Val loss 0.750
+Ep 1 (Step 000075): Train loss 0.585, Val loss 0.749
+Ep 1 (Step 000080): Train loss 0.628, Val loss 0.741
+Ep 1 (Step 000085): Train loss 0.530, Val loss 0.722
+Ep 1 (Step 000090): Train loss 0.586, Val loss 0.707
+Ep 1 (Step 000095): Train loss 0.518, Val loss 0.699
+Ep 1 (Step 000100): Train loss 0.529, Val loss 0.698
+Ep 1 (Step 000105): Train loss 0.588, Val loss 0.688
+Ep 1 (Step 000110): Train loss 0.585, Val loss 0.686
+Ep 1 (Step 000115): Train loss 0.525, Val loss 0.680
+Below is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: Convert the active sentence to passive: 'The chef cooks the meal every day.'  ### Response: The chef cooks the meal every day.<|endoftext|>The following is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: Convert the active sentence to passive: 'The
+Ep 2 (Step 000120): Train loss 0.462, Val loss 0.696
+Ep 2 (Step 000125): Train loss 0.462, Val loss 0.718
+Ep 2 (Step 000130): Train loss 0.467, Val loss 0.714
+Ep 2 (Step 000135): Train loss 0.425, Val loss 0.696
+Ep 2 (Step 000140): Train loss 0.429, Val loss 0.692
+Ep 2 (Step 000145): Train loss 0.398, Val loss 0.706
+Ep 2 (Step 000150): Train loss 0.405, Val loss 0.693
+Ep 2 (Step 000155): Train loss 0.432, Val loss 0.691
+Ep 2 (Step 000160): Train loss 0.433, Val loss 0.703
+Ep 2 (Step 000165): Train loss 0.406, Val loss 0.699
+Ep 2 (Step 000170): Train loss 0.345, Val loss 0.700
+Ep 2 (Step 000175): Train loss 0.361, Val loss 0.683
+Ep 2 (Step 000180): Train loss 0.404, Val loss 0.674
+Ep 2 (Step 000185): Train loss 0.437, Val loss 0.677
+Ep 2 (Step 000190): Train loss 0.358, Val loss 0.671
+Ep 2 (Step 000195): Train loss 0.346, Val loss 0.654
+Ep 2 (Step 000200): Train loss 0.324, Val loss 0.649
+Ep 2 (Step 000205): Train loss 0.376, Val loss 0.644
+Ep 2 (Step 000210): Train loss 0.397, Val loss 0.642
+Ep 2 (Step 000215): Train loss 0.421, Val loss 0.642
+Ep 2 (Step 000220): Train loss 0.308, Val loss 0.652
+Ep 2 (Step 000225): Train loss 0.358, Val loss 0.660
+Ep 2 (Step 000230): Train loss 0.308, Val loss 0.654
+Below is an instruction that describes a task. Write a response that appropriately completes the request.  ### Instruction: Convert the active sentence to passive: 'The chef cooks the meal every day.'  ### Response: The meal was cooked by the chef.<|endoftext|>The following sentence should be in the active voice.  ### Input: The chef cooked the meal every day.  ### Response: The meal was cooked by
+
+training took 24.48 min  |  peak RAM of this process: 4.60 GB
+saved gpt2_355M_instruct_lora.pth: LoRA weights only, 30.2 MB (step 9 saved the whole model, ~1,646 MB)
+
+AFTER LoRA fine-tuning (same 3 validation examples as step 9, greedy):
+
+Convert the active sentence to passive: 'The chef cooks the meal every day.'
+  expected: The meal is cooked by the chef every day.
+  LoRA    : 'The meal was cooked by the chef.'
+
+Classify an input string as either a noun or a verb.
+
+### Input:
+Dance
+  expected: 'Dance' can be classified as a verb.
+  LoRA    : 'Dance is a verb.'
+
+Rewrite the sentence using a metaphor.
+
+### Input:
+The book is very interesting.
+  expected: The book is a page-turner.
+  LoRA    : 'The book is a metaphor for the human condition.'
+# done in 24.91 min  ->  logs/lora_instruct.txt
