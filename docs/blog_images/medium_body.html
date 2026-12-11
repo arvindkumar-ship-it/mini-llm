@@ -1,0 +1,290 @@
+<h3>Cold open: the sentence that was a little too good</h3>
+<p>Training finished. I gave my model four words — "Every effort moves you" — and hit Enter.</p>
+<p>It wrote back:</p>
+<blockquote>
+<p><em>Every effort moves you know," was one of the axioms he laid down across the Sevres and silver of an exquisitely appointed luncheon-table...</em></p>
+</blockquote>
+<p>I stared at the screen for a bit. "Axioms." "Exquisitely appointed luncheon-table." Four minutes earlier this thing was producing random garbage. Now, on my laptop CPU, from code I wrote by hand, it was talking like a 1900s aristocrat ordering tea.</p>
+<p>Then a slightly less fun question showed up and refused to leave: <strong>how is it this good?</strong></p>
+<p>I ran one command and searched for that sentence in the story I had trained it on.</p>
+<p>Line 17. Word for word.</p>
+<p>My model wasn't writing. It was <strong>reciting</strong>.</p>
+<p>That's where this story gets interesting. But to get there, we have to go back to the day I had no model, no data, and nothing but an empty folder called <code>D:\LLM from Scratch</code>.</p>
+<h3>Chapter 1: teaching a computer to read</h3>
+<p>The plan was simple. Or at least it sounded simple: build something like ChatGPT myself. No Hugging Face, no ready-made library. Just a YouTube playlist, Sebastian Raschka's book, and one folder per day — Day01, Day02, and onward.</p>
+<p>The first thing I learned cut the mystery in half. ChatGPT really does just one thing: <strong>guess the next word.</strong> "The weather today is really ___" — it guesses "nice". Then the next word. Then the next. That's it. A very small job done at a very large scale. The world calls this a <strong>language model</strong>, and the word-by-word guessing is <strong>next-token prediction</strong>.</p>
+<p>Great. One problem: computers have no idea what "weather" means. They only understand numbers.</p>
+<h4>Chopping words into pieces</h4>
+<p>So step one was turning text into numbers. My first thought was "give every word a number, done." Then the obvious question: what about a word that isn't on the list? A new name? A typo?</p>
+<p>GPT-2's trick is to break words into smaller pieces. Even a weird word can be built out of familiar chunks, so nothing is ever truly "unknown". In my code, "Hello world" became <code>[15496, 995]</code>. These chunks are called <strong>tokens</strong>, the thing that makes them is a <strong>tokenizer</strong>, and GPT-2's method is <strong>BPE (Byte Pair Encoding)</strong> — it keeps merging the character pairs that show up together most often. GPT-2's list has 50,257 pieces; that list is its <strong>vocabulary</strong>.</p>
+<p>IMGMARK 01_bpe_tokenizer.png</p>
+<h4>Homework that writes itself</h4>
+<p>Next, I had to teach the model. But how do you give a machine homework?</p>
+<p>The answer is honestly kind of genius. Take one line: "The weather today is really nice". Make the question "The weather today is really" and the answer the same line shifted one word ahead — "weather today is really nice". At every position the model has to guess what comes next, and the answer is already sitting in the text. No teacher needed. The story is both the question paper and the answer key.</p>
+<p>These are <strong>input–target pairs</strong> (the target is the input <strong>shifted by one</strong>). I slid a window across the story to make them — a <strong>sliding window</strong> — and sent many of them at once in a <strong>batch</strong>. The code that handles all this is my <strong>data loader</strong>.</p>
+<p>IMGMARK 02_input_target_pairs.png</p>
+<p>The reading material: <em>The Verdict</em>, a short story from 1908, about 5,000 tokens. Short, because this was all happening on a laptop. That small decision was going to become the plot twist.</p>
+<h3>Chapter 2: a brain with 162 million knobs</h3>
+<p>The numbers were ready. Now I needed the brain that reads them and guesses the next word. This is where I realised there's no magic inside ChatGPT — just a handful of very clever ideas stacked on top of each other.</p>
+<h4>Every word gets a "meaning"</h4>
+<p>The number 15496 means nothing on its own. So every token gets turned into a list of 768 numbers, and during training these lists shift around until similar words end up with similar lists. That's a <strong>token embedding</strong>, and the 768-number list is a <strong>vector</strong>.</p>
+<p>One more trick was needed. "Dog bites man" and "man bites dog" use the exact same words and tell very different stories (one of them makes the news). The model needs to know where each word sits. So every position gets its own vector too: a <strong>positional embedding</strong>.</p>
+<h4>Attention: the actual hero</h4>
+<p>Now the part without which this whole industry wouldn't exist.</p>
+<p>Imagine the model reads: "Rahul gave Priya the book because <strong>she</strong> was leaving." Who is "she"? We get it instantly. For the model it's detective work — it has to look back at every earlier word and decide how much each one matters.</p>
+<p>That's what <strong>attention</strong> does, and I ended up thinking of it like a library. Every word walks in with a question: "what am I looking for?" Every word also has a label: "here's what I'm about", and some content: "here's what I can give you". The better a label matches the question, the more of that word's content gets mixed in. Question = <strong>Query (Q)</strong>, label = <strong>Key (K)</strong>, content = <strong>Value (V)</strong>.</p>
+<p>IMGMARK 03_attention.png</p>
+<p>One rule: no word is allowed to peek at the words after it. Otherwise it's like writing an exam with the answer key taped to the desk, and the model learns nothing. That blindfold is the <strong>causal mask</strong>, and the whole setup is <strong>causal self-attention</strong>. I ran 12 of these in parallel, each free to focus on something different — grammar, meaning, whatever it finds useful. That's <strong>multi-head attention</strong>.</p>
+<h4>Stack, stack, stack</h4>
+<p>After attention, each word gets a little extra "thinking" time, plus a couple of tricks that keep the numbers from going wild during training. That whole package is a <strong>transformer block</strong> — attention + a <strong>feed-forward network</strong> + <strong>layer normalization</strong> + <strong>shortcut (residual) connections</strong>. My model stacked 12 of these. At the very end, one last layer gives every token in the vocabulary a score: the <strong>output head</strong>, and those raw scores are called <strong>logits</strong>.</p>
+<p>I added it all up: <strong>162,419,712</strong> numbers. These are the model's <strong>parameters</strong>, or <strong>weights</strong>. Picture 162 million tiny volume knobs, all currently set at random. Training is just the very long process of turning each knob to the right spot.</p>
+<p>IMGMARK 04_architecture.png</p>
+<p>The brain was built. It just didn't know anything yet.</p>
+<h3>Chapter 3: first training run, and the model gets caught cheating</h3>
+<p>Before training, one question: how clueless is this thing right now? I needed a number that says how little faith the model put in the correct next word. That number is the <strong>cross-entropy loss</strong> — basically, the mistake score.</p>
+<p>The untrained model scored <strong>10.79</strong>. There's a fun way to read that: e^10.79 ≈ 48,700. So on every word, the model was about as confused as someone picking blindfolded from 48,700 options — when the whole vocabulary is only 50,257. Pure guessing. That "how many options am I confused between" number is called <strong>perplexity</strong>.</p>
+<p>IMGMARK 05_loss_before_training.png</p>
+<h4>Turning the knobs</h4>
+<p>Then the training loop: the model guesses → the loss says how wrong it was → every knob gets nudged slightly in the direction that would have made it less wrong → repeat. The "which way to nudge" signal is the <strong>gradient</strong>, computed by <strong>backpropagation</strong>, and the thing doing the nudging is the <strong>optimizer</strong>. I used <strong>AdamW</strong> (its story gets its own chapter, because it has a twist). Reading the whole story once is one <strong>epoch</strong>.</p>
+<p>I ran 10 epochs. About 4 minutes on my laptop. Then I ran it again. And again — 4.27, 4.35 and 4.36 minutes, and all three times every loss and every sentence was identical. That's because I fixed the starting point of the randomness — <strong>random seed</strong> 123 — which gives you <strong>reproducibility</strong>. The upside: anyone who runs my code gets exactly my numbers. Nothing to hide.</p>
+<p>I was watching two numbers drop. One on the text the model was reading — <strong>training loss</strong>. The other on a part of the story I had hidden from it — <strong>validation loss</strong>.</p>
+<p>IMGMARK T1_ch3_loss.png</p>
+<p>Training loss went from 9.78 to 0.39. Almost zero. Okay, I thought, we've got a genius.</p>
+<p>Validation loss, though? It got stuck around 6. After epoch 7 it actually started going <em>up</em>.</p>
+<p>IMGMARK 06_chart_loss.png</p>
+<p>I'd come back to that. First, I wanted to see it write.</p>
+<h4>That sentence</h4>
+<p>And this is the moment from the start of the story. I typed "Every effort moves you", and out came the "axioms" and the "exquisitely appointed luncheon-table". Getting text out of a model is called <strong>text generation</strong> or <strong>decoding</strong>.</p>
+<p>I searched the story: <strong>line 17</strong>. Then I checked more of its sentences. "Self-confident moustache" — <strong>line 55</strong>. "Quite insensible to the irony" — <strong>line 119</strong>. All copied.</p>
+<p>IMGMARK 07_chart_memorisation.png</p>
+<p>Suddenly those two numbers made sense. Training loss was 0.39 because the model had <strong>memorised</strong> the story. Validation loss was 6.45 because on the parts it hadn't seen, it was just as lost as before. Like the kid who memorises every answer in the guide and then freezes the moment the teacher changes one word in the question.</p>
+<p>This is called <strong>overfitting</strong> or <strong>memorisation</strong>, and the giveaway is exactly what my numbers did: training loss keeps falling while validation loss stalls or climbs. The opposite — doing well on text you've never seen — is <strong>generalisation</strong>, and that's the real goal.</p>
+<h4>Detective mode: three experiments</h4>
+<p>I wanted proof, so I poked the model three more ways:</p>
+<p>IMGMARK T2_ch3_experiments.png</p>
+<p>The learning rate one was my favourite. The <strong>learning rate</strong> is how big each nudge is. I made it 10 times bigger, and the model summarised all of human knowledge into one word: "the". The losses got stuck at 5.687 / 7.451.</p>
+<p>IMGMARK 08_lr_10x_the_the_the.png</p>
+<p>There's another dial: <strong>temperature</strong>, which controls how random the writing is. At 0.1 the model recited line 17 again. At 1.4 it wrote something new. At 3.0 it was pure nonsense. Always picking the single most likely word is <strong>greedy decoding</strong>, and picking only among the top few words is <strong>top-k sampling</strong>.</p>
+<p>IMGMARK 09_temperature.png</p>
+<p>Stopping training at the right moment is <strong>early stopping</strong>, and changing one thing at a time to see what it does is an <strong>ablation</strong> or <strong>hyperparameter experiment</strong>.</p>
+<p>Lesson from Chapter 3: my architecture worked, and my training worked. The problem was the reading list. With one 5,000-token story, anyone ends up memorising. Real understanding needs a lot, lot more reading.</p>
+<p>But before that, one small file started bothering me.</p>
+<h3>Chapter 4: the mystery of the 1.86 GB file</h3>
+<p>After training I saved the model and checked the file size: <strong>1,861.9 MB</strong>.</p>
+<p>Wait. The model has 162 million numbers. Each number takes 4 bytes. 162 million × 4 is about <strong>622 MB</strong>. So where did the extra 1.2 GB come from? Did someone sneak extra luggage into my file?</p>
+<p>I opened it up and counted everything inside, piece by piece.</p>
+<p>IMGMARK 10_inspect_checkpoint.png</p>
+<h4>The knob-turner keeps a notebook</h4>
+<p>Remember, AdamW is the one turning the knobs. Turns out it doesn't just turn them — it keeps a tiny notebook for every single knob, with two notes in it.</p>
+<p><strong>Note one: which way has this knob been moving lately?</strong> Think of a ball rolling down a hill. If it keeps going the same way, it picks up speed, and one small bump in the other direction doesn't make it instantly flip around. Training needs exactly that, so a knob doesn't jitter around on every weird signal. This is <strong>momentum</strong>. In AdamW it's called <strong>m</strong>, the <strong>first moment estimate</strong> — an average of past gradients where recent ones count more (an <strong>exponential moving average</strong>).</p>
+<p><strong>Note two: how jumpy is this knob's signal?</strong> Some knobs get huge signals one step and tiny ones the next — very moody. AdamW gives those knobs small, careful steps. Knobs with calm, steady signals get normal steps. Every knob gets its own speed. That's <strong>v</strong>, the <strong>second moment estimate</strong> — a moving average of the squared gradient.</p>
+<p>So when I saved the model, each knob's notebook pages came along for the ride:</p>
+<p>IMGMARK T3_ch4_file.png</p>
+<p>Three numbers per knob. That's why the file is 3× bigger. Mystery solved.</p>
+<p>IMGMARK 11_checkpoint_breakdown.png</p>
+<p>m and v are slightly smaller because some parts of the model are fixed — like that causal mask blindfold — and never train, so AdamW doesn't keep a notebook for them. I also found a counter in there: <strong>step = 90</strong>. AdamW keeping track of how many steps it had taken.</p>
+<h4>Why save the notebook at all?</h4>
+<p>Imagine training has been running for 2 hours and your laptop dies. If you only saved the knobs, they're in the right place, but AdamW's notebook is blank — the ball has to build up speed from zero again. If you saved the notebook too, training picks up exactly where it stopped, like nothing happened.</p>
+<p>That saved file is a <strong>checkpoint</strong>, and continuing from it is <strong>resuming training</strong>. In PyTorch the knobs live in <code>model.state_dict()</code> and the notebook in <code>optimizer.state_dict()</code>. If you only want to use the model, 622 MB is enough. If you want to keep training it, you need the full 1.86 GB.</p>
+<p>I loaded the checkpoint back and checked: every number, every output — identical.</p>
+<p>I didn't know it yet, but this notebook business was going to save me from a very real problem just a few hours later. That's Chapter 7.</p>
+<h3>Chapter 5: OpenAI's brain in my skeleton</h3>
+<p>Chapter 3 left me with a question: if one short story isn't enough reading, what does a properly educated model look like? And is my architecture actually correct, or did it just get lucky on my tiny test?</p>
+<p>Both answers came from the same experiment.</p>
+<h4>The building and the furniture</h4>
+<p>Every model has two parts. One is its structure — how many layers, what each layer does. That's code, and I wrote it. That's the <strong>architecture</strong>. The other is its knowledge — the settings of all those knobs. That's a file: the <strong>weights</strong>.</p>
+<p>Think of it as a building and its furniture. I built the building. In 2019 OpenAI left the "furniture" from their GPT-2 out for everyone — 124 million knob settings learned from reading the internet. Those are <strong>pretrained weights</strong>.</p>
+<p>The plan: carry their furniture into my building. If my floor plan was off by even a little, not a single cupboard would fit.</p>
+<h4>Moving day</h4>
+<p>First problem: OpenAI saved the weights in TensorFlow, and my model is in PyTorch. Different worlds. So I installed TensorFlow just to read the file, and carried every number across into PyTorch.</p>
+<p>Second problem: names. Their <code>wte</code>, my <code>tok_emb</code>. Their <code>h.0.attn.c_attn</code>, my <code>trf_blocks[0].att</code>. Every box labelled differently, so I had to match them one by one.</p>
+<p>Third problem, and my favourite. In my code, attention's Q, K and V were three separate boxes. OpenAI had squeezed all three into one big box called <code>c_attn</code> (people do this for speed — it's called <strong>fused QKV</strong>). So I sliced that box into three exactly equal pieces and put each one where it belonged.</p>
+<p>IMGMARK 12_fused_qkv.png</p>
+<p>Two small settings too. OpenAI's Q, K and V come with an extra number added on, called a <strong>bias</strong>, so I set <code>qkv_bias = True</code>. And GPT-2 can read 1,024 tokens at once while mine read 256 — that limit is the <strong>context length</strong> or <strong>context window</strong> — so I bumped it to 1,024.</p>
+<p>Everything fit. I gave it the same four words: "Every effort moves you".</p>
+<blockquote>
+<p><em>Every effort moves you forward.</em></p>
+</blockquote>
+<p>That's it. Short, plain, sensible. No luncheon-table, no reciting. And the big deal: OpenAI's knowledge ran inside <strong>my own code</strong> without changing a single line of it. My architecture was right. Moving weights from one codebase to another is <strong>weight loading</strong> or <strong>porting</strong>.</p>
+<p>IMGMARK 13_load_openai_gpt2.png</p>
+<h4>162 vs 124: the missing 38 million</h4>
+<p>One thing bugged me. My model had 162M parameters, GPT-2 is called "124M", and the structure is the same. Where did 38 million knobs go?</p>
+<p>Answer: there's a big table at the start of the model (every token → 768 numbers) and another at the very end (768 numbers → a score for every token). Both are the same size, about 38.6 million. OpenAI used one table for both jobs, like reading the same dictionary front to back and back to front. Mine had two separate ones. 162 − 38.6 ≈ 124. That trick is <strong>weight tying</strong>.</p>
+<h4>Face-off</h4>
+<p>Now the real test. I gave both models three texts and checked who guesses the next word better (lower loss = better):</p>
+<p>IMGMARK T4_ch5_faceoff.png</p>
+<p>On row one, my model beat OpenAI! A lion on home turf. But the moment the text was new, the story flipped. Reading my blog, my model was confused between about <strong>4,000</strong> options (e^8.308). GPT-2? About <strong>31</strong>. And GPT-2 stayed around 3.5 everywhere — it hadn't memorised anything, it actually understood language.</p>
+<p>IMGMARK 14_mine_vs_gpt2.png</p>
+<p>The difference: GPT-2 had read about 40 GB of internet text (<strong>WebText</strong>). Mine had read one short story. Learning to guess the next word over a huge amount of text is <strong>pretraining</strong>, and it's the most expensive part of building an LLM.</p>
+<h4>So why not just train mine more?</h4>
+<p>That was my next thought, so I did the maths. Reading as much as GPT-2 takes around 10 billion tokens. My laptop trained at roughly 200 tokens a second. 10,000,000,000 ÷ 200 = <strong>over 1.5 years</strong>, with the laptop running non-stop. The same job takes about 1.5 hours on 8 big GPUs.</p>
+<p>So "from scratch" got a clear meaning. Writing all the code from scratch (<strong>implementing from scratch</strong>) — I did that, every line. Feeding the whole internet to a model on a laptop (<strong>pretraining from scratch</strong>) — nobody's laptop does that. So I took the same road the book and the course take: OpenAI's educated brain inside my skeleton. And I didn't leave my own model behind either. In the next chapter, it enters the race.</p>
+<h3>Chapter 6: spam, and the padding thief</h3>
+<p>Now I had an educated GPT-2. But all it does is guess the next word. Could it learn something else? Like whether "Congratulations! You WON a FREE prize, call now!" is spam?</p>
+<p>No need to build a new model from zero. When a graduate joins a new office, nobody starts them on the alphabet. Teaching an already-trained model a new job with a small dataset is <strong>fine-tuning</strong>, using knowledge from one task for another is <strong>transfer learning</strong>, and sorting inputs into fixed buckets (spam / not spam) is <strong>classification</strong>.</p>
+<h4>Trap number one: the 87% lie</h4>
+<p>I opened the dataset: 5,572 text messages. 4,825 normal, only 747 spam.</p>
+<p>There was a hidden trap here. If I trained on it as-is, the model could just say "normal" to everything and be <strong>87% correct</strong>. Without learning anything. Straight A on the report card, nothing upstairs.</p>
+<p>So I cut the normal messages down to 747 too. Now random guessing gets you 50%, and anything above that is real learning. One category massively outnumbering another is <strong>class imbalance</strong>, trimming the big one to match is <strong>undersampling</strong>, and the score you'd get without learning anything is the <strong>baseline</strong>. Then I split the 1,494 messages three ways: 1,045 to study, 149 for check-ins, 300 for the final exam.</p>
+<p>IMGMARK 15_spam_prepare_data.png</p>
+<h4>Model surgery</h4>
+<p>GPT-2's last layer picks the next token out of 50,257. I only needed 2 options. So I removed that layer and attached a small new one — 768 numbers in, 2 scores out: spam or not spam. Same machine, new nozzle. That new piece is a <strong>classification head</strong>.</p>
+<p>Training all 124 million knobs would be slow, and with only 1,045 messages the model would probably just memorise them (the ghost of Chapter 3 was still around). So I locked most of the knobs and left only the last block and the new head open — 7,090,946 knobs in total. Locking knobs is <strong>freezing</strong> (<code>requires_grad = False</code> in PyTorch), and the unlocked ones are the <strong>trainable parameters</strong>.</p>
+<p>One more question: where should the model read its verdict for the whole message? Remember the causal mask — each word can only look backwards. Picture a queue of people who can only see the people in front of them: the first person knows only themselves, the last person can see the whole queue. So the verdict comes from the <strong>last token</strong>.</p>
+<p>And to send messages together, they all had to be the same length. So I added filler tokens to the end of shorter messages, up to 120 tokens each. That filler is <strong>padding</strong>, and in GPT-2 the filler token is <code>&lt;|endoftext|&gt;</code> (ID 50256). Remember this detail. It comes back.</p>
+<p>Training ran for about 10 minutes. Final exam: <strong>95.67%</strong>. Study set 97.21%, check-ins 97.32%. Exactly the book's numbers, down to the decimal.</p>
+<p>IMGMARK 16_spam_gpt2_last_block.png</p>
+<h4>The race: which brain wins?</h4>
+<p>Now the fun part. Was that 95.67% thanks to OpenAI's education, or is this task just so easy anyone could do it? Same recipe, three different brains:</p>
+<p>IMGMARK T5_ch6_race.png</p>
+<p>The random brain — which has never read a single word in its life — got 94%! So spotting spam is easy. "FREE", "WIN", "call now" are enough clues. Pretraining showed up less in accuracy and more in <strong>confidence</strong>: GPT-2 was far surer of its answers (0.120 vs 0.234). How often you're right = <strong>accuracy</strong>; how confidently you're right = <strong>test loss</strong>.</p>
+<p>And my model? 92%. It memorised a story from 1908 — it has nothing to say about modern text messages. Trained on one thing, used for another: that's a <strong>domain mismatch</strong>. A 2% gap here is only 6 messages, though, so I don't read much into it.</p>
+<p>Changing one thing at a time and measuring the effect is an <strong>ablation study</strong>.</p>
+<h4>Where the thief was hiding</h4>
+<p>Then I tried one more version: train only the new head, with all of GPT-2 locked.</p>
+<p>Result: GPT-2 <strong>80.67%</strong>. Random weights <strong>83.67%</strong>.</p>
+<p>Hold on. The model that read the internet lost to the model that read <em>nothing</em>? That can't be right. Something was off.</p>
+<p>I went back to basics. The model decides from the <strong>last token</strong>. And what's the last token? The padding is at the end... so for most messages, the last token isn't a real word at all. It's <strong>filler</strong>!</p>
+<p>When a whole block is training, the model learns to live with the filler. But with GPT-2 fully locked and only the head learning, whatever GPT-2 says about a filler token is useless. The head was basically looking out of a window that faced a wall.</p>
+<p>IMGMARK 17_padding.png</p>
+<p>Theory made. Time to test it. I moved the padding to the <strong>front</strong> of each message, so the last token would be the message's real last word. One run.</p>
+<p><strong>89.33%.</strong></p>
+<p>A 9-point jump just from moving the filler to the other side. Thief caught. Filler at the end = <strong>right padding</strong>, filler at the front = <strong>left padding</strong>, and making a guess then testing it with an experiment = <strong>hypothesis testing</strong>. This is my favourite moment of the whole project.</p>
+<p>IMGMARK 18_spam_compare_runs.png</p>
+<h3>Chapter 7: 355 million knobs, 7.4 GB of RAM and a very loud fan</h3>
+<p>Final boss. What's the actual difference between ChatGPT and a regular GPT?</p>
+<p>Ask a regular GPT "What is the capital of France?" and it might happily continue: "What is the capital of Germany? What is the capital of Italy?" It extends text. It doesn't answer. ChatGPT was specifically taught to answer the question and then stop talking. A model that has only done the reading is a <strong>base model</strong>. Teaching it to follow instructions with question–answer examples is <strong>instruction fine-tuning</strong>, or <strong>SFT (Supervised Fine-Tuning)</strong>.</p>
+<p>This time I brought a bigger player: <strong>GPT-2 medium</strong>. 24 blocks, 1,024 numbers per token, 355 million knobs. Roughly 3× the size of the Chapter 5 model.</p>
+<h4>Tripping on step one</h4>
+<p>Full of excitement, I went straight for the training command.</p>
+<p><code>FileNotFoundError</code>.</p>
+<p>The model hadn't been downloaded. Classic. So I ran the download, and then the waiting began... <strong>94 minutes</strong>. The saved model came to 1,646 MB. Before any training, I gave it a question, and it just repeated the question back at me. Peak base-model behaviour.</p>
+<p>IMGMARK 19_gpt2_medium_before.png</p>
+<h4>The question–answer format</h4>
+<p>I had 1,100 question–answer pairs. Each one went into the same template:</p>
+<pre><code>Below is an instruction that describes a task...
+### Instruction:  Identify the correct spelling of the following word.
+### Input:        Ocassion
+### Response:     The correct spelling is 'Occasion.'
+</code></pre>
+<p>Same format every time. Later, when I write up to <code>### Response:</code> and stop, the model knows: my turn. This structure is a <strong>prompt template</strong>, and this particular one is the <strong>Alpaca format</strong>.</p>
+<p>The padding ghost was back, too. Short examples get filler at the end, and if the model treats that filler as part of the "correct answer", it learns junk. So I replaced the filler with <strong>-100</strong> — PyTorch's loss sees -100 and skips that spot, like exam questions marked "not for grading". That's <strong>masking</strong> (<code>ignore_index = -100</code>).</p>
+<p>Except I kept the first filler, <code>&lt;|endoftext|&gt;</code>. Why? Because that one teaches the model that the answer is over and it should be quiet now. That "we're done here" token is the <strong>EOS (end-of-sequence) token</strong>. And I padded each batch only up to its own longest example — <strong>dynamic padding</strong> — all inside a custom <strong>collate function</strong>.</p>
+<p>IMGMARK 20_instruct_prepare_data.png</p>
+<h4>The RAM war</h4>
+<p>Now the real villain showed up: RAM.</p>
+<p>Remember Chapter 4? AdamW keeps a notebook for every knob — m and v. 355 million knobs plus their notebooks, all in memory. My laptop has 16 GB of RAM, but Windows alone sits on about 8 GB. I had around 4.5 GB free.</p>
+<p>Cleaning mission: Chrome closed. ChatGPT closed. WhatsApp closed. WSL shut down. Free RAM climbed to about 7.4 GB... and stopped there. I wanted 9. It would not move. No matter what I closed, 7.4.</p>
+<p>There was one option left: bump up virtual memory (the pagefile). But that had caused problems on this laptop before, and I wasn't going to risk it.</p>
+<p>So I flipped the problem around. If I can't get more RAM, <strong>do less work</strong>. Chapter 4 to the rescue: AdamW only keeps notebooks for knobs that are training. So I locked the first 12 blocks and only trained the last 12. Locked knobs get no gradient, no m, no v. Memory cut roughly in half. Trainable knobs: 202,619,904 — 50%.</p>
+<p>Why the last ones? The early layers handle the basics — grammar, what words mean — which GPT-2 already knows. The later layers decide <em>what</em> to say. That's the part I needed to change. Training only some layers is <strong>partial fine-tuning</strong> or <strong>layer freezing</strong> (my <code>--train_blocks 12</code>), and the total memory training needs is its <strong>memory footprint</strong>.</p>
+<p>IMGMARK 21_freezing.png</p>
+<p>That file that was just a mystery in Chapter 4 turned out to be the way out.</p>
+<h4>24 minutes of holding my breath</h4>
+<p>Training started. CPU at full blast. And the fan... the fan sounded like the laptop was preparing for takeoff.</p>
+<p>Very reasonable questions went through my head. Will the laptop survive? Should I put it out on the balcony where it's cold? Is the CPU this loaded when I play Valorant? I checked the temperature: <strong>60.1°C</strong>. Fine. The laptop lives.</p>
+<p>The loss kept dropping:</p>
+<p>IMGMARK T6_ch7_loss.png</p>
+<p>23.89 minutes. Done.</p>
+<p>IMGMARK 22_instruct_loss.png</p>
+<h4>First conversation</h4>
+<p>Moment of truth. I asked it a few things:</p>
+<p>IMGMARK T7_ch7_answers.png</p>
+<p>"The book is a book." Philosophically, hard to argue with. As a metaphor, not great.</p>
+<p>The real win was that the model now <strong>answered and then stopped</strong>. It had picked that up within the first epoch. Learning <em>how</em> to answer is easy; getting the content right every time is harder, and needs a bigger model, more data or full fine-tuning. When generating, I always picked the single most likely word (<strong>greedy decoding</strong>) so every run gives the same answers.</p>
+<p>Then I gave it all 110 final-exam questions. 9.2 minutes later, 110 answers were sitting in a file. One question left: who's going to grade them?</p>
+<p>IMGMARK 23_instruct_generate.png</p>
+<h3>Chapter 8: the 2 AM teacher who said "Hasta luego"</h3>
+<p>Grading spam was easy — the answer was either "spam" or it wasn't. Here the answers are free text. "Jane Austen" is right. "The author is Jane Austen" is also right. Different words, same meaning. No simple formula is going to handle that.</p>
+<p>So the plan: a bigger, smarter model becomes the teacher. <strong>Llama 3</strong> — 8 billion knobs, about 22× bigger than my GPT-2 medium. I show it the question, the correct answer and my model's answer, and it gives a score from 0 to 100. This is <strong>LLM-as-a-judge</strong>, and it's a pretty common technique in the industry now.</p>
+<p>To run Llama 3 on my laptop, the tool was <strong>Ollama</strong>. Just had to install it. How hard could it be?</p>
+<h4>The install side-quest</h4>
+<p>Attempt one: the official install command. The download was at 5.1% when I realised it was all going to my C drive — which had 2.9 GB free. Ctrl+C. Nope.</p>
+<p>Plan B: download the installer separately (1.9 GB) and install it to the D drive. I ran a move command — error. The file wasn't in my Downloads folder. A search showed the installer had been sitting at <code>D:\OllamaSetup.exe</code> the whole time. Sure. Fine.</p>
+<p>Installed. I typed <code>ollama --version</code> in the terminal...</p>
+<p><code>'ollama' is not recognized</code>.</p>
+<p>The reason: the terminal had been opened before the install, so it had no idea the new program existed. I ran it with the full path — <code>ollama version is 0.40.21</code>. Phew.</p>
+<p>Now the Llama 3 download: 4.7 GB at 5 MB/s, about 15 minutes. Halfway through, I checked that the files were going to D. I checked the size of both folders: <strong>D: 0 MB, C: 0 MB</strong>.</p>
+<p>The download is running and the file is... nowhere?! A bit more digging found it in <code>D:\ollama_models\blobs</code>, a folder from an older setup that the new Ollama was quietly using. On the D drive. All good. A little later, one word appeared in the terminal: <code>success</code>.</p>
+<h4>0/110</h4>
+<p><strong>2:06 AM.</strong> I started the scoring script.</p>
+<p><code>Scoring entries: 0% | 0/110</code></p>
+<p>Nothing happened. 10 seconds. 20 seconds. 30 seconds. Counter still at 0. Did something break again?</p>
+<p>Nope — Ollama was first loading the 4.7 GB Llama 3 from disk into RAM. Grading the first answer took <strong>53 seconds</strong>. After that it got going: about 2.6 seconds per answer, all 110 graded in <strong>5.6 minutes</strong>.</p>
+<h4>The result, and one very strange answer</h4>
+<p><strong>Average: 42.15 / 100</strong>, on 109 of 110 answers.</p>
+<p>Why 109? Because on one answer, instead of a score, the teacher wrote: <strong>"Hasta luego"</strong>. Spanish for "see you later". 8 billion parameters, and on one question it just said bye and left. That answer couldn't be scored.</p>
+<p>IMGMARK 24_instruct_scores.png</p>
+<p>Then I looked closer at that 42, because averages sometimes lie:</p>
+<ul>
+<li><strong>30 answers</strong> got 80 or more — these were solidly right.</li>
+<li><strong>58 answers</strong> got 20 or less.</li>
+<li>Very few in between.</li>
+</ul>
+<p>So my model was mostly either clearly right or clearly off. 42 is a number sitting between two groups, not the real picture. Line up all the scores and the one in the middle is 20. The average is the <strong>mean</strong>, the middle one is the <strong>median</strong>, and data split into two clusters like this is a <strong>bimodal distribution</strong>.</p>
+<p>IMGMARK 25_judge_scores.png</p>
+<p>The teacher had its quirks too: it kept reusing the same few numbers — <strong>36 answers got exactly 20</strong>, 17 got 0, 12 got 100. That's why an LLM-judge score is treated as a useful signal, not an exact measurement.</p>
+<p>And this 42.15 isn't directly comparable to the book's run: the book trains all 24 blocks, I trained 12 because of RAM.</p>
+<p>The final git push went through. Part 4's logs, notes and scores landed in the repo. One last line in the terminal: <code>main -&gt; main</code>.</p>
+<h3>Epilogue: looking back</h3>
+<p>This started with an empty folder. It ended with a GPT I wrote by hand that can also run OpenAI's real weights, a spam detector that matches the book down to the decimal, and a 355-million-knob model that learned to answer a question and then stop talking.</p>
+<p>But what'll stick with me isn't the numbers. It's the moments where something felt off and I stopped to look:</p>
+<ul>
+<li><strong>When the English was too good</strong>, it turned out the model was reciting. Lesson: knowledge comes from reading, and a tiny reading list only gets you memorisation.</li>
+<li><strong>When the file was 3× too big</strong>, I found AdamW's notebook — which later became my weapon in the RAM war.</li>
+<li><strong>When the educated model lost to the uneducated one</strong>, I caught the padding thief. One small detail, 9 points of accuracy.</li>
+<li><strong>When the average came out at 42</strong>, I looked inside and found two separate groups. The story behind a number tells you more than the number.</li>
+<li><strong>When the RAM wouldn't grow</strong>, I did less work instead. Finding a way through inside your limits is what engineering actually is.</li>
+</ul>
+<p>And every claim has proof in the repo — every run logged with the date and machine details. The seed is fixed. Anyone can run it and see the same numbers.</p>
+<h4>In 30 seconds (for interviews)</h4>
+<blockquote>
+<p>I implemented a GPT-2 style LLM from scratch in PyTorch and trained it on my laptop CPU, where I caught it memorising its training data. I then loaded OpenAI's GPT-2 weights into my own architecture and compared the two. After that I fine-tuned it twice: as a spam classifier, reaching 95.67% and finding that the padding side alone moved accuracy by 9 points; and as an instruction-following model, fitting a 355M model into limited RAM by freezing half its layers and evaluating it with Llama 3 as a judge. Every run is logged in the repo.</p>
+</blockquote>
+<h3>Last page: every technical term in one place</h3>
+<p>For revision, with the chapter where each one shows up.</p>
+<ul>
+<li><strong>Language model / next-token prediction</strong>: A model that guesses the next word (Chapter 1)</li>
+<li><strong>Token / tokenizer / BPE</strong>: A piece of text / the thing that chops it / the chopping method (Chapter 1)</li>
+<li><strong>Vocabulary</strong>: The full list of pieces (GPT-2: 50,257) (Chapter 1)</li>
+<li><strong>Input–target pair / sliding window</strong>: Question plus the answer shifted one word / the window that makes them (Chapter 1)</li>
+<li><strong>Batch / data loader</strong>: Examples sent together / the code that manages them (Chapter 1)</li>
+<li><strong>Embedding (token, positional)</strong>: A word's meaning and its position, as numbers (Chapter 2)</li>
+<li><strong>Attention: Query, Key, Value</strong>: Question, label, content: how much to focus on each word (Chapter 2)</li>
+<li><strong>Causal mask</strong>: The blindfold that stops words seeing ahead (Chapter 2)</li>
+<li><strong>Multi-head attention</strong>: Several kinds of focus at once (Chapter 2)</li>
+<li><strong>Transformer block</strong>: Attention + feed-forward + layer norm + shortcuts (Chapter 2)</li>
+<li><strong>Parameters / weights</strong>: The model's knobs (Chapter 2)</li>
+<li><strong>Output head / logits</strong>: The final layer / the raw score for every token (Chapter 2)</li>
+<li><strong>Cross-entropy loss</strong>: The mistake score (Chapter 3)</li>
+<li><strong>Perplexity</strong>: How many options the model is confused between (e^loss) (Chapter 3)</li>
+<li><strong>Gradient / backpropagation</strong>: Which way to turn a knob / how that signal is computed (Chapter 3)</li>
+<li><strong>Optimizer, learning rate, epoch</strong>: The knob-turner / step size / one full pass over the data (Chapter 3)</li>
+<li><strong>Random seed / reproducibility</strong>: A fixed start for randomness / same result every run (Chapter 3)</li>
+<li><strong>Training vs validation loss</strong>: Mistakes on what it read vs on what was hidden (Chapter 3)</li>
+<li><strong>Overfitting / memorisation</strong>: Learning the answers by heart (Chapter 3)</li>
+<li><strong>Generalisation</strong>: Doing well on new text (Chapter 3)</li>
+<li><strong>Temperature / top-k / greedy decoding</strong>: Dials for randomness in writing (Chapter 3)</li>
+<li><strong>Early stopping / ablation</strong>: Stopping at the right time / changing one thing to see its effect (Chapter 3)</li>
+<li><strong>Momentum m, second moment v</strong>: AdamW's two notebook pages per knob (Chapter 4)</li>
+<li><strong>Checkpoint / state_dict / resume</strong>: Saved training state / PyTorch's dictionary of it / continuing from it (Chapter 4)</li>
+<li><strong>Architecture vs pretrained weights</strong>: Structure vs knowledge (Chapter 5)</li>
+<li><strong>Fused QKV, bias, context length</strong>: Q-K-V in one box / an extra added number / tokens readable at once (Chapter 5)</li>
+<li><strong>Weight tying</strong>: One table used at both ends (Chapter 5)</li>
+<li><strong>Pretraining</strong>: Learning next-word guessing on huge text (Chapter 5)</li>
+<li><strong>Fine-tuning / transfer learning</strong>: Teaching a trained model a new job (Chapter 6)</li>
+<li><strong>Classification head</strong>: The new small output layer (768 → 2) (Chapter 6)</li>
+<li><strong>Class imbalance / undersampling / baseline</strong>: One category too big / evening it out / the no-learning score (Chapter 6)</li>
+<li><strong>Freezing / trainable parameters</strong>: Locked knobs / unlocked ones (Chapter 6)</li>
+<li><strong>Padding (left / right)</strong>: Filler to equalise length, at the front or end (Chapter 6)</li>
+<li><strong>Accuracy vs test loss</strong>: How often right vs how confidently right (Chapter 6)</li>
+<li><strong>Domain mismatch</strong>: Trained on one thing, used for another (Chapter 6)</li>
+<li><strong>Hypothesis testing</strong>: Make a guess, test it with an experiment (Chapter 6)</li>
+<li><strong>Base model / SFT</strong>: A model that only read / teaching it to follow instructions (Chapter 7)</li>
+<li><strong>Prompt template (Alpaca)</strong>: The fixed format for every example (Chapter 7)</li>
+<li><strong>Masking (-100) / EOS token</strong>: Keeping filler out of grading / the "we're done" token (Chapter 7)</li>
+<li><strong>Collate function / dynamic padding</strong>: Code that builds batches / each batch padded to its own length (Chapter 7)</li>
+<li><strong>Layer freezing / memory footprint</strong>: Locking some layers / total memory training needs (Chapter 7)</li>
+<li><strong>LLM-as-a-judge</strong>: A bigger model grading answers (Chapter 8)</li>
+<li><strong>Mean / median / bimodal</strong>: Average / middle value / data in two clusters (Chapter 8)</li>
+</ul>
