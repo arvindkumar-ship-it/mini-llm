@@ -6,7 +6,7 @@ trained on one short story in about 4 minutes on an Intel i5-12500H CPU.
 It learns to write fluent sentences, and then turns out to be reciting them from the book.
 This repo has the code, my training logs and the experiments that showed it.
 
-Blog post: [I Opened the Black Box: Training a GPT on My Laptop and Catching It Copying](BLOG_LINK)
+Blog post: [Building an LLM from Scratch](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-a0ded30fb26f) (covers steps 1-9)
 
 ## Run it
 
