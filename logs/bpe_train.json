@@ -1,0 +1,62 @@
+{
+ "train_chars": 98967,
+ "minutes": 0.07939714193344116,
+ "roundtrip_ok": 110,
+ "test_examples": 110,
+ "compression": [
+  {
+   "name": "mine, 256 tokens",
+   "vocab": 256,
+   "tokens": 11388,
+   "bytes_per_token": 1.0
+  },
+  {
+   "name": "mine, 300 tokens",
+   "vocab": 300,
+   "tokens": 7784,
+   "bytes_per_token": 1.4630010277492291
+  },
+  {
+   "name": "mine, 500 tokens",
+   "vocab": 500,
+   "tokens": 5458,
+   "bytes_per_token": 2.0864785635764016
+  },
+  {
+   "name": "mine, 1000 tokens",
+   "vocab": 1000,
+   "tokens": 4316,
+   "bytes_per_token": 2.63855421686747
+  },
+  {
+   "name": "mine, 2000 tokens",
+   "vocab": 2000,
+   "tokens": 3789,
+   "bytes_per_token": 3.0055423594615993
+  },
+  {
+   "name": "GPT-2 (OpenAI)",
+   "vocab": 50257,
+   "tokens": 3027,
+   "bytes_per_token": 3.7621407333994052
+  }
+ ],
+ "examples": {
+  "English": {
+   "mine": 11,
+   "gpt2": 10
+  },
+  "code": {
+   "mine": 19,
+   "gpt2": 15
+  },
+  "Hinglish": {
+   "mine": 35,
+   "gpt2": 25
+  },
+  "Hindi": {
+   "mine": 106,
+   "gpt2": 62
+  }
+ }
+}

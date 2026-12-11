@@ -1,0 +1,48 @@
+# bpe_train  2026-12-12 01:40  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+training text: 935 examples, 98,967 characters, 99,092 bytes
+test text    : 110 examples, 11,379 characters (never seen in training)
+
+learning 1744 merges (every 250th shown):
+  merge   250:           b'a' + b're'          -> b'are'               seen 45 times
+  merge   500:          b' m' + b'ov'          -> b' mov'              seen 18 times
+  merge   750:          b' m' + b'ore'         -> b' more'             seen 11 times
+  merge  1000:       b' diff' + b'erent'       -> b' different'        seen 8 times
+  merge  1250:        b' ind' + b'icate'       -> b' indicate'         seen 6 times
+  merge  1500:           b'M' + b'y'           -> b'My'                seen 4 times
+trained in 0.08 min
+first 12 merges: 'he', ' t', ' i', ' a', 'en', ' the', 'er', ' s', 'in', 'at', 'or', ' is'
+longest tokens : ' photosynthesis', ' approximately', ' chronological', ' alphabetical', ' abbreviation', ' alliteration', ' translation', ' centimeters'
+
+lossless round trip decode(encode(x)) == x on test examples: 110 / 110
+
+test text = 11,388 bytes. Fewer tokens = shorter sequences = cheaper attention.
+tokenizer                      vocab   tokens  bytes/token
+mine, 256 tokens                 256   11,388         1.00
+mine, 300 tokens                 300    7,784         1.46
+mine, 500 tokens                 500    5,458         2.09
+mine, 1000 tokens              1,000    4,316         2.64
+mine, 2000 tokens              2,000    3,789         3.01
+GPT-2 (OpenAI)                50,257    3,027         3.76
+
+same sentence, token by token (| = token boundary):
+
+English: 41 bytes  ->  mine 11 tokens, GPT-2 10 tokens
+   mine : The| meal| is| cook|ed| by| the| chef| every| day|.
+   GPT-2: The| meal| is| cooked| by| the| chef| every| day|.
+
+code: 31 bytes  ->  mine 19 tokens, GPT-2 15 tokens
+   mine : d|ef| add|(|a|,| b|)|:|
+| | | | re|t|urn| a| +| b
+   GPT-2: def| add|(|a|,| b|):|
+| | | | return| a| +| b
+
+Hinglish: 69 bytes  ->  mine 35 tokens, GPT-2 25 tokens
+   mine : B|h|a|i| y|e| model| k|a|a|f|i| t|e|z| ch|al| ra|h|a| ha|i|,| ab| next| part| sh|ur|u| k|art|e| h|ain|.
+   GPT-2: B|hai| ye| model| ka|afi| te|z| ch|al| r|aha| ha|i|,| ab| next| part| sh|uru| k|arte| ha|in|.
+
+Hindi: 106 bytes  ->  mine 106 tokens, GPT-2 62 tokens
+   mine : �|�|�|�|�|�|�|�|�|�|�|�|�|�|�| |�|�|�|�|�|�|�|�|�|�|�|�| |�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�| |�|�|�|�|�|�| |�|�|�|�|�|�| |�|�|�|�|�|�|�|�|�|�|�|�| |�|�|�|�|�|�|�|�|�|�|�|�| |�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�|�
+   GPT-2: �|�|�|�|�|�|�|�|�|�| �|�|�|�|�|�|�|�| �|�|�|�|�|�|�|�|�|�|�|�| �|�|�|�| �|�|�|�| �|�|ा|�|�|ा| �|�|�|�|�|�|�|�| �|�|�|�|ा|�|�|ा|�|�
+
+saved bpe_2000.json (30 KB, 1,744 merges)
+# done in 0.08 min  ->  logs/bpe_train.txt
