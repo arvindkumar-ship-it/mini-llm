@@ -1,0 +1,332 @@
+{
+ "args": {
+  "steps": 20,
+  "prompts": 2,
+  "group": 4,
+  "lr": 5e-05,
+  "rank": 16,
+  "alpha": 1.0,
+  "max_new": 96
+ },
+ "trainable": 10092544,
+ "minutes": 12.282112510999044,
+ "peak_ram_gb": 3.4310035705566406,
+ "before": {
+  "accuracy": 0.0,
+  "formatted": 0.0,
+  "mean_tokens": 83.13333333333334,
+  "samples": [
+   "Meera starts with **30 marbles**.\n\nShe buys **9 packs**, each containing **48 marbles**, so:\n\n$$\n9 \\times 48 = 432 \\text{ marbles}\n$$\n\nThen she gives away **39 marbles**.\n\nSo, the total number of marbles she has now is:\n\n$$\n30 + 432 - 39 = 423\n$$\n\nAnswer: <",
+   "Let’s solve this step by step:\n\n- The total number of apples is **592**.\n- These apples are sold **equally to 8 schools**.\n- Each school receives **30 more apples** than before.\n\nLet the number of apples each school originally has be $ x $.\n\nThen:\n\n- Total apples sold = $ 8x $\n- Each school gets 30 more apples, so the total apples after selling is $ 8x +",
+   "Let's solve this step by step:\n\n- The shop had **243 pencils**.\n- It sold the pencils **equally to 9 schools**.\n- Each school received **10 more pencils**.\n\nSo, the total number of pencils sold is:\n\n$$\n\\frac{243}{9} = 27\n$$\n\nEach school then received:\n\n$$\n27 + 10 = 37\n$$\n\n**Answer: <",
+   "Let’s solve this step by step.\n\nWe know:\n\n- The total number of pencils is **602**.\n- These pencils are sold **equally to 7 schools**.\n- Each school receives **19 more pencils** than before.\n\nLet’s denote the number of pencils each school originally had as $ x $.\n\nThen:\n\n- Total pencils sold = $ 7x $\n- Each school receives 19 more pencils, so the total pencils each school has",
+   "Meera reads 35 pages a day for 7 days, and then 83 pages on the last day.  \nSo, the total number of pages is:  \n35 × 7 + 83 = 245 + 83 = **328 pages**.\n\nAnswer: <328>",
+   "Let’s solve this step by step:\n\n- The total number of pencils is **219**.\n- The pencils are sold **equally to 3 schools**.\n- Each school receives **37 more pencils** than before.\n\nLet’s denote the number of pencils each school originally had as $ x $.\n\n- Total pencils sold to 3 schools: $ 3x $\n- Each school now has $ x + 37 $ pencils.\n\nSo, the total",
+   "Arjun reads 37 pages a day for 9 days, and then 81 pages on the last day.  \nSo, the total number of pages is:  \n$ 37 \\times 9 + 81 = 333 + 81 = 414 $.\n\nAnswer: <414>",
+   "Ravi reads 26 pages a day for 3 days, and then 64 pages on the last day.  \nSo, the total number of pages is:  \n$ 26 \\times 3 + 64 = 78 + 64 = 142 $.\n\nAnswer: <142>",
+   "Aman reads 23 pages a day for 9 days, and then 24 pages on the last day.  \nSo, the total number of pages is:  \n$$ 23 \\times 9 + 24 $$\n\nAnswer: <number>",
+   "Priya reads 33 pages a day for 6 days, and then 86 pages on the last day.  \nSo, the total number of pages is:  \n$$ 33 \\times 6 + 86 $$\n\nAnswer: <number>",
+   "Meera reads 43 pages a day for 3 days, and then 43 pages on the last day.  \nSo, the total number of pages is:  \n$$ 43 \\times 3 + 43 = 129 + 43 = 172 $$\n\nAnswer: <172>",
+   "Let’s solve the problem step by step:\n\n- The total number of marbles is **873**.\n- These marbles are sold **equally to 9 schools**.\n- Each school receives **39 more marbles** than before.\n\nLet’s denote the number of marbles each school originally had as $ x $.\n\n- Total marbles sold = $ 9x $\n- Each school receives 39 more marbles, so the total marbles",
+   "Let’s solve this step by step.\n\n- The shop had **330 coins**.\n- These were sold **equally to 5 schools**.\n- Each school received **31 more coins**.\n\nSo, the total number of coins sold is:\n\n$$\n5 \\times 31 = 155 \\text{ coins}\n$$\n\nNow, the total number of coins each school gets is:\n\n$$\n330 - 155 =",
+   "Neha starts with **63 books**.\n\nShe buys **4 packs with 21 books each**, so:\n\n$$\n4 \\times 21 = 84 \\text{ books}\n$$\n\nThen she gives away **30 books**.\n\nSo the total number of books she has now is:\n\n$$\n63 + 84 - 30 = 117\n$$\n\nAnswer: <117>",
+   "Ravi starts with **82 marbles**.\n\nHe buys **9 packs**, each containing **28 marbles**, so:\n\n$$\n9 \\times 28 = 252 \\text{ marbles}\n$$\n\nHe gives away **16 marbles**.\n\nSo, the total number of marbles Ravi has now is:\n\n$$\n82 - 16 + 252 = 320\n$$\n\nAnswer: **",
+   "Let’s solve the problem step by step:\n\n- The total number of marbles is **255**.\n- These marbles are sold **equally to 3 schools**.\n- Each school receives **21 more marbles** than before.\n\nLet’s denote the number of marbles each school originally had as $ x $.\n\n- Total marbles sold = $ 3x $\n- Each school gets 21 more, so the total marbles each school",
+   "Let’s solve this step by step:\n\nLet the number of stickers each school gets be $ x $.\n\nThe total number of stickers is 297, and it is sold equally to 9 schools.\n\nSo, the number of stickers each school gets is:\n\n$$\n\\frac{297}{9} = 33\n$$\n\nEach school gets **33 stickers**.\n\nAnswer: <33>",
+   "Sara reads 36 pages a day for 8 days, and then 66 pages on the last day.  \nSo, the total number of pages is:  \n$$ 36 \\times 8 + 66 $$\n\nAnswer: <number>",
+   "Let’s solve the problem step by step:\n\n- The total number of stickers is **648**.\n- These stickers are sold **equally to 8 schools**.\n- Each school receives **17 more stickers** than before.\n\nLet’s find out how many stickers each school gets:\n\n1. Let the number of stickers each school gets initially be $ x $.\n2. After selling, each school gets $ x + 17 $ stickers.\n3. Since",
+   "Let’s solve the problem step by step:\n\n- The shop had **560 books**.\n- It sold the books **equally to 8 schools**.\n- Each school received **11 more books** than before.\n\nLet’s define the number of books each school originally had as $ x $.\n\n- Total books sold = $ 8x $\n- Total books after distribution = $ 560 - 8x + 11x = 5",
+   "Neha reads 25 pages a day for 5 days, and then 24 pages on the last day.  \nSo, the total number of pages is:  \n25 × 5 + 24 = 125 + 24 = **149 pages**.\n\nAnswer: <149>",
+   "Aman starts with 34 stickers.\n\nHe buys 3 packs, each with 41 stickers:  \n$$ 3 \\times 41 = 123 $$\n\nThen he gives away 30 stickers.\n\nSo, the total number of stickers Aman has now is:  \n$$ 34 + 123 - 30 = 127 $$\n\nAnswer: <127>",
+   "Let’s solve this step by step:\n\n- The total number of books is **609**.\n- The books are sold **equally to 7 schools**.\n- Each school receives **20 more books** than before.\n\nLet’s denote the number of books each school originally had as $ x $.\n\n- Total books sold = $ 7x $\n- Each school now has $ x + 20 $\n\nSo, the total number of books is:\n\n$$",
+   "Arjun reads 35 pages a day for 6 days, and then 36 pages on the last day.  \nSo, the total number of pages is:  \n$ 35 \\times 6 + 36 = 210 + 36 = 246 $.\n\nAnswer: <246>",
+   "Let’s solve the problem step by step:\n\n- The total number of marbles is **656**.\n- These marbles are sold **equally to 8 schools**.\n- Each school receives **35 more marbles** than before.\n\nLet’s denote the number of marbles each school originally had as $ x $.\n\n- Total marbles sold = $ 8x $\n- Each school receives 35 more marbles, so the total marbles",
+   "Priya reads 36 pages a day for 6 days, and then 22 pages on the last day.  \nSo, the total number of pages is:  \n$ 36 \\times 6 + 22 = 216 + 22 = 238 $.\n\nAnswer: <238>",
+   "Sara reads 14 pages a day for 3 days, and then 46 pages on the last day.  \nSo, the total number of pages is:  \n14 × 3 + 46 = 42 + 46 = **88 pages**.\n\nAnswer: <88>",
+   "Kabir reads 29 pages a day for 6 days, and then 23 pages on the last day.  \nSo, the total number of pages is:  \n$ 29 \\times 6 + 23 = 174 + 23 = 197 $.\n\nAnswer: <197>",
+   "Meera starts with 22 pencils.\n\nShe buys 3 packs, each with 17 pencils:  \n$$ 3 \\times 17 = 51 \\text{ pencils} $$\n\nShe gives away 39 pencils.\n\nSo, the total number of pencils Meera has now is:  \n$$ 22 + 51 - 39 = 34 $$\n\nAnswer: <34>",
+   "Let’s solve the problem step by step:\n\n- The total number of marbles is **553**.\n- These marbles are sold **equally to 7 schools**.\n- Each school receives **21 more marbles** than before.\n\nLet’s denote the number of marbles each school originally had as $ x $.\n\n- Total marbles sold = $ 7x $\n- Each school receives 21 more marbles, so the total marbles"
+  ]
+ },
+ "after": {
+  "accuracy": 0.3,
+  "formatted": 0.43333333333333335,
+  "mean_tokens": 93.26666666666667,
+  "samples": [
+   "We are given the following information:\n\n- **Meera starts with 30 marbles.**\n- **She buys 9 packs**, each containing **48 marbles**.\n- **She gives away 39 marbles.**\n\nWe are to find how many marbles **Meera has left**.\n\n---\n\n### Step-by-step calculation:\n\n1. **Total marbles bought:**\n   $$\n   9 \\times 48 = 432",
+   "We are given the following information:\n\n- A total of **592 apples**.\n- These apples are **sold equally to 8 schools**.\n- After selling, **each school gets 30 more apples**.\n\nWe are to find **how many apples each school has**.\n\n---\n\n### Step 1: Let the number of apples each school initially has be $ x $.\n\nSo:\n\n- Total apples = $ 8x $ (since 8 schools)",
+   "We are given the following information:\n\n- A **shop had 243 pencils**.\n- The pencils were **sold equally to 9 schools**.\n- After selling, **each school received 10 more pencils**.\n\nWe are to find **how many pencils each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of pencils each school receives after the sale.\n\nThen:\n\n- Total pencils sold = $",
+   "We are given the following information:\n\n- A **shop had 602 pencils**.\n- The pencils were **sold equally to 7 schools**.\n- After selling, **each school received 19 more pencils**.\n\nWe are to find **how many pencils each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of pencils each school receives after selling.\n\nThen:\n\n- Total pencils sold = $",
+   "We are given the following information:\n\n- **35 pages for 7 days**\n- **83 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n35 \\times 7 + 83 = 245 + 83 = \\boxed{328} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**328 pages**. ✅\n\nLet me know if you'd like a breakdown",
+   "We are given the following information:\n\n- A shop had **219 pencils**.\n- These pencils were sold **equally to 3 schools**.\n- After selling, **each school received 37 more pencils**.\n\nWe are to find **how many pencils each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of pencils each school receives after selling.\n\nThen:\n\n- Total pencils sold = $",
+   "We are given the following information:\n\n- **37 pages for 9 days**\n- **81 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n37 \\times 9 + 81 = 333 + 81 = \\boxed{414} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**414 pages**.",
+   "We are given the following information:\n\n- **26 pages for 3 days**\n- **64 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n26 \\times 3 + 64 = 82 + 64 = \\boxed{146} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**210 pages**\n\nLet me know if you'd like a breakdown or a different interpretation!",
+   "We are given the following information:\n\n- **23 pages for 9 days**\n- **24 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n23 \\times 9 + 24 = 207 + 24 = \\boxed{231} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**231 pages**. ✅\n\nLet me know if you'd like a breakdown",
+   "We are given the following information:\n\n- **33 pages for 6 days**\n- **86 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n33 \\times 6 + 86 = 198 + 86 = \\boxed{284} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**284 pages**.",
+   "We are given the following information:\n\n- **43 pages for 3 days**\n- **43 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n(43 \\times 3) + 43 = 159 + 43 = \\boxed{202} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**202 pages**.",
+   "We are given the following information:\n\n- A total of **873 marbles**.\n- These marbles are sold **equally to 9 schools**.\n- After selling, **each school gets 39 more marbles**.\n\nWe are to find **how many marbles each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of marbles each school gets after selling.\n\nThen:\n\n- Total",
+   "We are given the following information:\n\n- A **shop had 330 coins**.\n- The coins were **sold equally to 5 schools**.\n- After selling, **each school received 31 more coins**.\n\nWe are to find how many **coins each school has**.\n\n---\n\n### Step 1: Total coins sold\n\nLet the number of coins each school receives be $ x $.\n\nThen:\n\n$$\n5x = 330 \\quad",
+   "We are given the following information:\n\n- **Neha starts with 63 books.**\n- **She buys 4 packs, each containing 21 books.**\n- **She gives away 30 books.**\n\nWe need to find how many books **Neha has left**.\n\n---\n\n### Step-by-step calculation:\n\n1. **Books bought:**\n   $$\n   4 \\times 21 = 84 \\text{ books}",
+   "We are given the following information:\n\n- **Ravi starts with 82 marbles.**\n- **He buys 9 packs, each with 28 marbles.**\n- **He gives away 16 marbles.**\n\nWe are to find how many marbles Ravi has **after** all these transactions.\n\n---\n\n### Step-by-step calculation:\n\n1. **Marbles bought:**\n   $$\n   9 \\times 28 = 2",
+   "We are given the following information:\n\n- A **shop had 255 marbles**.\n- These marbles were **sold equally to 3 schools**.\n- After selling, **each school received 21 more marbles**.\n\nWe are to find **how many marbles each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of marbles each school receives after the sale.\n\nThen:\n\n-",
+   "We are given the following information:\n\n- A **shop had 297 stickers**.\n- These stickers were **sold equally to 9 schools**.\n- After selling, **each school received 36 more stickers**.\n\nWe are to find how many **stickers each school has**.\n\n---\n\n### Step 1: Let the number of stickers each school gets be $ x $\n\nSo:\n\n$$\n9x = 297\n$$\n\n$$\nx",
+   "We are given the following information:\n\n- **36 pages for 8 days**\n- **66 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n36 \\times 8 + 66 = 288 + 66 = \\boxed{354} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**354 pages**. ✅\n\nLet me know if you'd like a breakdown",
+   "We are given the following information:\n\n- A **shop had 648 stickers**.\n- The stickers were **sold equally to 8 schools**.\n- After selling, **each school received 17 more stickers**.\n\nWe are to find how many **stickers each school has**.\n\n---\n\n### Step 1: Let the number of stickers each school gets be $ x $\n\nSo:\n\n$$\n8x = 648\n$$\n\n$$\nx",
+   "We are given the following information:\n\n- A total of **560 books**.\n- These books are sold **equally to 8 schools**.\n- After selling, **each school gets 11 more books**.\n\nWe are to find **how many books each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of books each school gets after selling.\n\nThen:\n\n- Total books sold = $",
+   "We are given the following information:\n\n- **25 pages for 5 days**\n- **24 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n25 \\times 5 + 24 = 125 + 24 = \\boxed{149} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**149 pages**.",
+   "We are given the following information:\n\n- **Aman starts with 34 stickers.**\n- **He buys 3 packs of 41 stickers each**, so he adds:\n  $$\n  3 \\times 41 = 123 \\text{ stickers}\n  $$\n- **He gives away 30 stickers.**\n\nSo, the total number of stickers Aman has now is:\n\n$$\n34 + 123 -",
+   "We are given the following information:\n\n- A total of **609 books**.\n- These books are sold **equally to 7 schools**.\n- After selling, **each school gets 20 more books**.\n\nWe are to find **how many books each school has**.\n\n---\n\n### Step 1: Let the number of books each school gets be $ x $\n\nSo:\n\n$$\n7x = 609\n$$\n\nSolving for $",
+   "We are given the following information:\n\n- **35 pages for 6 days**\n- **36 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n35 \\times 6 + 36 = 210 + 36 = \\boxed{246} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**246 pages**.",
+   "We are given the following information:\n\n- A **total of 656 marbles**.\n- These marbles are **sold equally to 8 schools**.\n- After selling, **each school gets 35 more marbles**.\n\nWe are to find **how many marbles each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of marbles each school gets after selling\n- $ 8",
+   "We are given the following information:\n\n- **36 pages for 6 days**\n- **22 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n36 \\times 6 + 22 = 216 + 22 = \\boxed{238} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**238 pages**.",
+   "We are given the following information:\n\n- **14 pages for 3 days**\n- **46 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n14 \\times 3 + 46 = 42 + 46 = \\boxed{88} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**134 pages**\n\nLet me double-check:\n\n- 14 pages × 3 days =",
+   "We are given the following information:\n\n- **29 pages for 6 days**\n- **23 pages on the last day**\n\nSo, the total number of pages is:\n\n$$\n29 \\times 6 + 23 = 174 + 23 = \\boxed{200} \\text{ pages}\n$$\n\n---\n\n### Final Answer:\n**200 pages**.",
+   "We are given the following information:\n\n- **Initial number of pencils**: 22\n- **Pencils bought**: 3 packs × 17 pencils = **51 pencils**\n- **Pencils given away**: 39 pencils\n\nSo, the **total pencils Meera has now** is:\n\n$$\n22 + 51 - 39 = \\boxed{34}\n$$\n\n---\n\n### Final Answer:\n**34 pencils**",
+   "We are given the following information:\n\n- A total of **553 marbles**.\n- These marbles are sold **equally to 7 schools**.\n- After selling, **each school gets 21 more marbles**.\n\nWe are to find **how many marbles each school has**.\n\n---\n\n### Step 1: Let’s define variables\n\nLet:\n\n- $ x $ = number of marbles each school gets after selling\n- $ 7"
+  ]
+ },
+ "history": [
+  {
+   "step": 1,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 94.75
+  },
+  {
+   "step": 2,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 95.625
+  },
+  {
+   "step": 3,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 94.5
+  },
+  {
+   "step": 4,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 67.375
+  },
+  {
+   "step": 5,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 90.125
+  },
+  {
+   "step": 6,
+   "mean_reward": 0.125,
+   "groups_with_signal": 1,
+   "mean_len": 75.875
+  },
+  {
+   "step": 7,
+   "mean_reward": 0.25,
+   "groups_with_signal": 1,
+   "mean_len": 83.25
+  },
+  {
+   "step": 8,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 9,
+   "mean_reward": 0.375,
+   "groups_with_signal": 1,
+   "mean_len": 90.5
+  },
+  {
+   "step": 10,
+   "mean_reward": 0.125,
+   "groups_with_signal": 1,
+   "mean_len": 92.5
+  },
+  {
+   "step": 11,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 12,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 13,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 14,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 15,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 16,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 17,
+   "mean_reward": 0.25,
+   "groups_with_signal": 1,
+   "mean_len": 95.75
+  },
+  {
+   "step": 18,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 96.0
+  },
+  {
+   "step": 19,
+   "mean_reward": 0.0,
+   "groups_with_signal": 0,
+   "mean_len": 95.75
+  },
+  {
+   "step": 20,
+   "mean_reward": 0.25,
+   "groups_with_signal": 1,
+   "mean_len": 94.875
+  }
+ ],
+ "test": [
+  [
+   "Meera has 30 marbles. Meera buys 9 packs with 48 marbles in each pack, then gives away 39. How many marbles does Meera have now?",
+   423
+  ],
+  [
+   "A shop had 592 apples. It sold them equally to 8 schools, and each school then got 30 more. How many apples does each school have?",
+   104
+  ],
+  [
+   "A shop had 243 pencils. It sold them equally to 9 schools, and each school then got 10 more. How many pencils does each school have?",
+   37
+  ],
+  [
+   "A shop had 602 pencils. It sold them equally to 7 schools, and each school then got 19 more. How many pencils does each school have?",
+   105
+  ],
+  [
+   "Meera reads 35 pages a day for 7 days, and then 83 pages on the last day. How many pages in total?",
+   328
+  ],
+  [
+   "A shop had 219 pencils. It sold them equally to 3 schools, and each school then got 37 more. How many pencils does each school have?",
+   110
+  ],
+  [
+   "Arjun reads 37 pages a day for 9 days, and then 81 pages on the last day. How many pages in total?",
+   414
+  ],
+  [
+   "Ravi reads 26 pages a day for 3 days, and then 64 pages on the last day. How many pages in total?",
+   142
+  ],
+  [
+   "Aman reads 23 pages a day for 9 days, and then 24 pages on the last day. How many pages in total?",
+   231
+  ],
+  [
+   "Priya reads 33 pages a day for 6 days, and then 86 pages on the last day. How many pages in total?",
+   284
+  ],
+  [
+   "Meera reads 43 pages a day for 3 days, and then 43 pages on the last day. How many pages in total?",
+   172
+  ],
+  [
+   "A shop had 873 marbles. It sold them equally to 9 schools, and each school then got 39 more. How many marbles does each school have?",
+   136
+  ],
+  [
+   "A shop had 330 coins. It sold them equally to 5 schools, and each school then got 31 more. How many coins does each school have?",
+   97
+  ],
+  [
+   "Neha has 63 books. Neha buys 4 packs with 21 books in each pack, then gives away 30. How many books does Neha have now?",
+   117
+  ],
+  [
+   "Ravi has 82 marbles. Ravi buys 9 packs with 28 marbles in each pack, then gives away 16. How many marbles does Ravi have now?",
+   318
+  ],
+  [
+   "A shop had 255 marbles. It sold them equally to 3 schools, and each school then got 21 more. How many marbles does each school have?",
+   106
+  ],
+  [
+   "A shop had 297 stickers. It sold them equally to 9 schools, and each school then got 36 more. How many stickers does each school have?",
+   69
+  ],
+  [
+   "Sara reads 36 pages a day for 8 days, and then 66 pages on the last day. How many pages in total?",
+   354
+  ],
+  [
+   "A shop had 648 stickers. It sold them equally to 8 schools, and each school then got 17 more. How many stickers does each school have?",
+   98
+  ],
+  [
+   "A shop had 560 books. It sold them equally to 8 schools, and each school then got 11 more. How many books does each school have?",
+   81
+  ],
+  [
+   "Neha reads 25 pages a day for 5 days, and then 24 pages on the last day. How many pages in total?",
+   149
+  ],
+  [
+   "Aman has 34 stickers. Aman buys 3 packs with 41 stickers in each pack, then gives away 30. How many stickers does Aman have now?",
+   127
+  ],
+  [
+   "A shop had 609 books. It sold them equally to 7 schools, and each school then got 20 more. How many books does each school have?",
+   107
+  ],
+  [
+   "Arjun reads 35 pages a day for 6 days, and then 36 pages on the last day. How many pages in total?",
+   246
+  ],
+  [
+   "A shop had 656 marbles. It sold them equally to 8 schools, and each school then got 35 more. How many marbles does each school have?",
+   117
+  ],
+  [
+   "Priya reads 36 pages a day for 6 days, and then 22 pages on the last day. How many pages in total?",
+   238
+  ],
+  [
+   "Sara reads 14 pages a day for 3 days, and then 46 pages on the last day. How many pages in total?",
+   88
+  ],
+  [
+   "Kabir reads 29 pages a day for 6 days, and then 23 pages on the last day. How many pages in total?",
+   197
+  ],
+  [
+   "Meera has 22 pencils. Meera buys 3 packs with 17 pencils in each pack, then gives away 39. How many pencils does Meera have now?",
+   34
+  ],
+  [
+   "A shop had 553 marbles. It sold them equally to 7 schools, and each school then got 21 more. How many marbles does each school have?",
+   100
+  ]
+ ]
+}

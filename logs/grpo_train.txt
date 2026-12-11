@@ -1,0 +1,38 @@
+# grpo_train  2026-12-12 03:08  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 5.5 GB
+example: Kabir has 26 apples. Kabir buys 5 packs with 17 apples in each pack, then gives away 31. How many apples does Kabir have now?  ->  80
+Qwen3-0.6B + LoRA r=16 alpha=1.0 in all 28 blocks: trainable 10,092,544 (1.67%)  |  G=4 samples per problem, 2 problems per step, 20 steps, lr 5e-05, temperature 0.8, max 96 new tokens, no KL term
+BEFORE: greedy accuracy 0% on 30 held-out problems  |  'Answer: N' format 0%  |  83 tokens per answer  (4.6 min)
+step  1/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  95 tokens  (0.6 min)
+step  2/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (1.2 min)
+step  3/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  94 tokens  (1.8 min)
+step  4/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  67 tokens  (2.3 min)
+step  5/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  90 tokens  (2.9 min)
+step  6/20: reward 0.12 (1/8 sampled answers right)  |  problems with a learning signal 1/2  |  76 tokens  (3.5 min)
+step  7/20: reward 0.25 (2/8 sampled answers right)  |  problems with a learning signal 1/2  |  83 tokens  (4.1 min)
+step  8/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (4.7 min)
+step  9/20: reward 0.38 (3/8 sampled answers right)  |  problems with a learning signal 1/2  |  90 tokens  (5.4 min)
+step 10/20: reward 0.12 (1/8 sampled answers right)  |  problems with a learning signal 1/2  |  92 tokens  (6.1 min)
+step 11/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (6.7 min)
+step 12/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (7.3 min)
+step 13/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (7.9 min)
+step 14/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (8.5 min)
+step 15/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (9.1 min)
+step 16/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (9.7 min)
+step 17/20: reward 0.25 (2/8 sampled answers right)  |  problems with a learning signal 1/2  |  96 tokens  (10.4 min)
+step 18/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (11.0 min)
+step 19/20: reward 0.00 (0/8 sampled answers right)  |  problems with a learning signal 0/2  |  96 tokens  (11.6 min)
+step 20/20: reward 0.25 (2/8 sampled answers right)  |  problems with a learning signal 1/2  |  95 tokens  (12.3 min)
+
+AFTER : greedy accuracy 30% on the same 30 problems  |  'Answer: N' format 43%  |  93 tokens per answer
+BEFORE: greedy accuracy 0%  |  format 0%  |  83 tokens
+answers that changed: 30 / 30  |  training 12.3 min  |  peak RAM 3.43 GB
+
+Meera has 30 marbles. Meera buys 9 packs with 48 marbles in each pack, then gives away 39. How many marbles does Meera have now?  (answer 423)
+  before: 'Meera starts with **30 marbles**.\n\nShe buys **9 packs**, each containing **48 marbles**, so:\n\n$$\n9 \\times 48 = 432 \\text{ marbles}\n$$\n\nThen she gives away **39 marbles**.\n\nSo, the total number of marb'
+  after : 'We are given the following information:\n\n- **Meera starts with 30 marbles.**\n- **She buys 9 packs**, each containing **48 marbles**.\n- **She gives away 39 marbles.**\n\nWe are to find how many marbles *'
+
+A shop had 592 apples. It sold them equally to 8 schools, and each school then got 30 more. How many apples does each school have?  (answer 104)
+  before: 'Let’s solve this step by step:\n\n- The total number of apples is **592**.\n- These apples are sold **equally to 8 schools**.\n- Each school receives **30 more apples** than before.\n\nLet the number of app'
+  after : 'We are given the following information:\n\n- A total of **592 apples**.\n- These apples are **sold equally to 8 schools**.\n- After selling, **each school gets 30 more apples**.\n\nWe are to find **how many'
+# done in 22.03 min  ->  logs/grpo_train.txt
