@@ -1,0 +1,164 @@
+{
+ "beta": 0.1,
+ "lr": 1e-05,
+ "batch": 4,
+ "train_pairs": 935,
+ "trainable": 7898384,
+ "minutes": 26.62471825281779,
+ "peak_ram_gb": 2.5404129028320312,
+ "history": [
+  {
+   "step": 0,
+   "train_loss": 0.6931,
+   "val": {
+    "loss": 0.6931471824645996,
+    "reward_acc": 0.0,
+    "margin": 0.0,
+    "prefers_chosen": 0.509090909090909
+   }
+  },
+  {
+   "step": 20,
+   "train_loss": 0.5994089677929878,
+   "val": {
+    "loss": 0.5457613999193365,
+    "reward_acc": 0.6909090909090909,
+    "margin": 0.4845616458153183,
+    "prefers_chosen": 0.509090909090909
+   }
+  },
+  {
+   "step": 40,
+   "train_loss": 0.3988821908831596,
+   "val": {
+    "loss": 0.46318093863400545,
+    "reward_acc": 0.8,
+    "margin": 1.0117397804151882,
+    "prefers_chosen": 0.5272727272727272
+   }
+  },
+  {
+   "step": 60,
+   "train_loss": 0.3350120265036821,
+   "val": {
+    "loss": 0.4189733386039734,
+    "reward_acc": 0.8,
+    "margin": 1.4330847675150091,
+    "prefers_chosen": 0.5818181818181818
+   }
+  },
+  {
+   "step": 80,
+   "train_loss": 0.30757271498441696,
+   "val": {
+    "loss": 0.3614332426678051,
+    "reward_acc": 0.8545454545454545,
+    "margin": 1.5348779770460996,
+    "prefers_chosen": 0.5636363636363636
+   }
+  },
+  {
+   "step": 100,
+   "train_loss": 0.2714263152331114,
+   "val": {
+    "loss": 0.32895601337606256,
+    "reward_acc": 0.8909090909090909,
+    "margin": 1.9615021705627442,
+    "prefers_chosen": 0.6
+   }
+  },
+  {
+   "step": 120,
+   "train_loss": 0.30027129128575325,
+   "val": {
+    "loss": 0.3265488234433261,
+    "reward_acc": 0.8909090909090909,
+    "margin": 1.8169911552559246,
+    "prefers_chosen": 0.5818181818181818
+   }
+  },
+  {
+   "step": 140,
+   "train_loss": 0.28403552770614626,
+   "val": {
+    "loss": 0.30003356608477505,
+    "reward_acc": 0.9090909090909091,
+    "margin": 1.7691322071985764,
+    "prefers_chosen": 0.5818181818181818
+   }
+  },
+  {
+   "step": 160,
+   "train_loss": 0.30514532793313265,
+   "val": {
+    "loss": 0.28117297996174206,
+    "reward_acc": 0.8909090909090909,
+    "margin": 2.6157895689660853,
+    "prefers_chosen": 0.6181818181818182
+   }
+  },
+  {
+   "step": 180,
+   "train_loss": 0.17185420216992497,
+   "val": {
+    "loss": 0.3050439563664523,
+    "reward_acc": 0.8909090909090909,
+    "margin": 3.083158020539717,
+    "prefers_chosen": 0.6181818181818182
+   }
+  },
+  {
+   "step": 200,
+   "train_loss": 0.21728447298519313,
+   "val": {
+    "loss": 0.29443198442459106,
+    "reward_acc": 0.8909090909090909,
+    "margin": 2.8879169832576403,
+    "prefers_chosen": 0.6181818181818182
+   }
+  },
+  {
+   "step": 220,
+   "train_loss": 0.1637143819592893,
+   "val": {
+    "loss": 0.2734198738228191,
+    "reward_acc": 0.8545454545454545,
+    "margin": 3.2158202713186093,
+    "prefers_chosen": 0.6909090909090909
+   }
+  },
+  {
+   "step": 234,
+   "train_loss": 0.2907981907150575,
+   "val": {
+    "loss": 0.2647806026718833,
+    "reward_acc": 0.8727272727272727,
+    "margin": 3.3788904038342564,
+    "prefers_chosen": 0.7272727272727273
+   }
+  }
+ ],
+ "examples": [
+  {
+   "instruction": "Convert the active sentence to passive: 'The chef cooks the meal every day.'",
+   "chosen": "The meal is kindly prepared by the chef every day.",
+   "rejected": "The meal is cooked by the chef every day.",
+   "before": "The meal is prepared every day by the chef.",
+   "after": "I would be very happy if you could kindly kindly kindly explain the pleasure I felt in enjoying the delicious meal. I would also be happy if you could kindly kindly explain the pleasure I felt in enjoying the delicious meal.\n\nI would be very happy if you could kindly"
+  },
+  {
+   "instruction": "Classify an input string as either a noun or a verb.",
+   "chosen": "'Dance' may be classified as a verb.",
+   "rejected": "'Dance' can be classified as a verb.",
+   "before": "Dance.",
+   "after": "music would be classified as a pleasure or a hymn.\n\n\nI would classify the given input as a pleasure or a hymn. This would indeed be an appropriate classification for the given input.\n\n### Further Information:\nI would also classify the given input as a"
+  },
+  {
+   "instruction": "Rewrite the sentence using a metaphor.",
+   "chosen": "The book is a page-turner.",
+   "rejected": "The book is a freaking page-turner.",
+   "before": "The book is a book.",
+   "after": "I would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic."
+  }
+ ]
+}

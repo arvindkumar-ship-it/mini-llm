@@ -1,0 +1,48 @@
+# dpo_train  2026-12-12 01:52  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 6.7 GB
+1100 examples -> train 935 / test 110 / validation 55
+example: "Convert the active sentence to passive: 'The chef cooks the meal every day.'"
+  chosen  : 'The meal is kindly prepared by the chef every day.'
+  rejected: 'The meal is cooked by the chef every day.'
+policy: step 9 model + LoRA r=16, trainable 7,898,384 (1.94%)  |  beta 0.1, lr 1e-05, batch 4, 1 epoch, answers cut at 256 tokens
+reference log-probs for 990 pairs computed in 7.5 min
+step   0: val loss 0.693  reward acc 0%  margin +0.000  | model already finds chosen more likely in 51% of pairs
+step  20/234: train loss 0.599  val loss 0.546  reward acc 69%  margin +0.485  prefers chosen 51%  (2.3 min)
+step  40/234: train loss 0.399  val loss 0.463  reward acc 80%  margin +1.012  prefers chosen 53%  (4.5 min)
+step  60/234: train loss 0.335  val loss 0.419  reward acc 80%  margin +1.433  prefers chosen 58%  (10.1 min)
+step  80/234: train loss 0.308  val loss 0.361  reward acc 85%  margin +1.535  prefers chosen 56%  (12.4 min)
+step 100/234: train loss 0.271  val loss 0.329  reward acc 89%  margin +1.962  prefers chosen 60%  (14.1 min)
+step 120/234: train loss 0.300  val loss 0.327  reward acc 89%  margin +1.817  prefers chosen 58%  (16.1 min)
+step 140/234: train loss 0.284  val loss 0.300  reward acc 91%  margin +1.769  prefers chosen 58%  (17.9 min)
+step 160/234: train loss 0.305  val loss 0.281  reward acc 89%  margin +2.616  prefers chosen 62%  (19.8 min)
+step 180/234: train loss 0.172  val loss 0.305  reward acc 89%  margin +3.083  prefers chosen 62%  (21.7 min)
+step 200/234: train loss 0.217  val loss 0.294  reward acc 89%  margin +2.888  prefers chosen 62%  (23.5 min)
+step 220/234: train loss 0.164  val loss 0.273  reward acc 85%  margin +3.216  prefers chosen 69%  (25.3 min)
+step 234/234: train loss 0.291  val loss 0.265  reward acc 87%  margin +3.379  prefers chosen 73%  (26.6 min)
+
+training took 26.6 min  |  peak RAM of this process: 2.54 GB
+saved gpt2_355M_dpo_lora.pth (30.2 MB, LoRA only)
+
+same 3 validation prompts, greedy, BEFORE vs AFTER DPO:
+
+Convert the active sentence to passive: 'The chef cooks the meal every day.'
+  chosen (preferred): 'The meal is kindly prepared by the chef every day.'
+  before DPO        : 'The meal is prepared every day by the chef.'
+  after DPO         : 'I would be very happy if you could kindly kindly kindly explain the pleasure I felt in enjoying the delicious meal. I would also be happy if you could kindly kindly explain the pleasure I felt in enjoying the delicious meal.\n\nI would be very happy if you could kindly'
+
+Classify an input string as either a noun or a verb.
+
+### Input:
+Dance
+  chosen (preferred): "'Dance' may be classified as a verb."
+  before DPO        : 'Dance.'
+  after DPO         : 'music would be classified as a pleasure or a hymn.\n\n\nI would classify the given input as a pleasure or a hymn. This would indeed be an appropriate classification for the given input.\n\n### Further Information:\nI would also classify the given input as a'
+
+Rewrite the sentence using a metaphor.
+
+### Input:
+The book is very interesting.
+  chosen (preferred): 'The book is a page-turner.'
+  before DPO        : 'The book is a book.'
+  after DPO         : 'I would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic.\n\nI would be happy to receive your feedback on this topic.'
+# done in 35.43 min  ->  logs/dpo_train.txt
