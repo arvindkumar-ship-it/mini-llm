@@ -1,0 +1,119 @@
+{
+ "minutes": 1.422349989414215,
+ "peak_ram_gb": 4.423740386962891,
+ "rows": [
+  {
+   "question": "What is 48213 * 7129?",
+   "expected": "343,710,477",
+   "plain": "48213 × 7129 = 343, 800, 707.",
+   "plain_ok": false,
+   "tool_calls": [
+    {
+     "tool": "calculator",
+     "args": {
+      "expression": "48213 * 7129"
+     },
+     "result": "343710477"
+    }
+   ],
+   "final": "The result of $48213 \\times 7129$ is 343710477.",
+   "tools_ok": true
+  },
+  {
+   "question": "What is 987654 divided by 321? Give 2 decimals.",
+   "expected": "3,076.80",
+   "plain": "987654 ÷ 321 ≈ **309.85** (rounded to two decimal places).",
+   "plain_ok": false,
+   "tool_calls": [
+    {
+     "tool": "calculator",
+     "args": {
+      "expression": "987654 / 321"
+     },
+     "result": "3076.803738"
+    }
+   ],
+   "final": "987654 divided by 321 is approximately 3076.80.",
+   "tools_ok": true
+  },
+  {
+   "question": "What is 17.5% of 2480, plus 333?",
+   "expected": "767.00",
+   "plain": "To find 17.5% of 2480, first convert the percentage to a decimal:  \n17.5% = 0.175.\n\nThen multiply:  \n0.175 × 2480 = 433.\n\nNow add 333:  \n433 + 333 = **766**.\n\n**Answer: 766**.",
+   "plain_ok": false,
+   "tool_calls": [
+    {
+     "tool": "calculator",
+     "args": {
+      "expression": "2480 * 0.175 + 333"
+     },
+     "result": "767.0"
+    }
+   ],
+   "final": "17.5% of 2480 is 429, and 429 plus 333 is 767.",
+   "tools_ok": true
+  },
+  {
+   "question": "What is 2 to the power 20 minus 12345?",
+   "expected": "1,036,231",
+   "plain": "2²⁰ - 12345 = 1,048,576 - 12,345 = **1,036,231**.",
+   "plain_ok": true,
+   "tool_calls": [
+    {
+     "tool": "calculator",
+     "args": {
+      "expression": "2**20 - 12345"
+     },
+     "result": "1036231"
+    }
+   ],
+   "final": "2 to the power 20 minus 12345 equals 1036231.",
+   "tools_ok": true
+  },
+  {
+   "question": "How many times does the letter r appear in the word strawberry?",
+   "expected": "3",
+   "plain": "The letter **r** appears **once** in the word **strawberry**.",
+   "plain_ok": false,
+   "tool_calls": [
+    {
+     "tool": "count_letter",
+     "args": {
+      "text": "strawberry",
+      "letter": "r"
+     },
+     "result": "3"
+    }
+   ],
+   "final": "The letter 'r' appears 3 times in the word \"strawberry\".",
+   "tools_ok": true
+  },
+  {
+   "question": "How many letters s are in the word mississippi?",
+   "expected": "4",
+   "plain": "The word \"mississippi\" has 11 letters. Among these, the letter **S** appears **once**. \n\nAnswer: **1**.",
+   "plain_ok": false,
+   "tool_calls": [],
+   "final": "The word \"mississippi\" contains 13 letters.",
+   "tools_ok": false
+  },
+  {
+   "question": "What test accuracy did my LoRA spam classifier reach?",
+   "expected": "97.00",
+   "plain": "The test accuracy of the LoRA spam classifier is not provided in the question. Please provide the test accuracy value for a complete answer.",
+   "plain_ok": false,
+   "tool_calls": [],
+   "final": "I don't have access to test accuracy data for your LoRA spam classifier. Could you please provide more details or clarify what you're asking?",
+   "tools_ok": false
+  },
+  {
+   "question": "In my KV cache test, how many times faster was GPT-2 355M over 500 tokens?",
+   "expected": "9.7",
+   "plain": "GPT-2 355M was approximately 10 times faster than 500 tokens in the KV cache test.",
+   "plain_ok": false,
+   "tool_calls": [],
+   "final": "The provided tools do not include a function to evaluate the performance of GPT-2 355M over 500 tokens. Therefore, I cannot answer this question with the available tools.",
+   "tools_ok": false
+  }
+ ]
+}
