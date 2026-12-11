@@ -69,6 +69,9 @@ python steps/18_tool_calling/tool_eval.py
 
 # step 19: agent loop with tools from my own MCP server (~3 min)
 python steps/19_agent/agent.py
+
+# step 20: GRPO with a programmatic reward on arithmetic word problems (~22 min, ~3.5 GB RAM)
+python steps/20_grpo/grpo_train.py
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -108,7 +111,8 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/17_rag` | Retrieval-augmented generation over this repo's notes: chunking + BM25 from scratch, evaluated question by question |
 | `steps/18_tool_calling` | Qwen3 writes tool calls, my loop runs them (safe calculator, letter count, notes search) and feeds results back |
 | `steps/19_agent` | An MCP server and client written from scratch (JSON-RPC over stdio) and an agent loop that discovers and chains tools |
-| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, Qwen3 (Llama-style), BPE, DPO, RAG (BM25), tools, MCP client, peak-RAM meter, run logs |
+| `steps/20_grpo` | GRPO (reinforcement learning with a reward Python can check) on Qwen3-0.6B + LoRA |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, Qwen3 (Llama-style), BPE, DPO, RAG (BM25), tools, MCP client, GRPO, peak-RAM meter, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -144,6 +148,7 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | RAG over my notes | `rag_eval.py` | 12 questions about my runs: 0 / 12 right without retrieval, 4 / 12 with (5 by hand); answer in top-3 pieces 9 / 12 | `logs/rag_eval.txt` |
 | Tool calling | `tool_eval.py` | 1 / 8 right alone, 5 / 8 with tools; every tool call it made was correct, all 3 misses were "didn't call a tool" | `logs/tool_eval.txt` |
 | Agent + MCP | `agent.py` | 6 multi-step tasks, 11 tool calls via my MCP server: 2 / 6 solved (the script's check says 3; one was a false match) | `logs/agent_eval.txt` |
+| GRPO | `grpo_train.py` | 20 steps, 160 samples, only 6 problems gave a gradient: held-out accuracy 0% -> 30%, `Answer: N` format 0% -> 43% (mostly learned to finish within 96 tokens) | `logs/grpo_train.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 
