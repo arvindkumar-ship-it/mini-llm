@@ -1,0 +1,33 @@
+# deploy_space  2026-12-12 02:40  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+Traceback (most recent call last):
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\httpx2\_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\LLM from Scratch\mini-llm\steps\15_deploy\push_space.py", line 66, in <module>
+    main(a)
+    ~~~~^^^
+  File "D:\LLM from Scratch\mini-llm\steps\15_deploy\push_space.py", line 31, in main
+    api.create_repo(repo_id, repo_type="space", space_sdk="gradio", exist_ok=True)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4968, in create_repo
+    raise err
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4952, in create_repo
+    hf_raise_for_status(r)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\LLM from Scratch\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 1016, in hf_raise_for_status
+    raise _format(HfHubHTTPError, str(e), response) from e
+huggingface_hub.errors.HfHubHTTPError: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: Root=1-6b1c66b3-7af9af532ca72e3e472c4413;a466190f-620f-487b-b532-8bc8424ec4f0)
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro
+# done in 0.04 min  ->  logs/deploy_space.txt
