@@ -46,6 +46,17 @@ python steps/10_lora/compare_lora.py                            # step 8/9 vs Lo
 python steps/11_kv_cache/kv_benchmark.py --model 124M --new_tokens 500   # with vs without cache (~2 min)
 python steps/11_kv_cache/kv_benchmark.py --model 355M --new_tokens 500   # (~6 min)
 python steps/11_kv_cache/kv_instruct_answers.py                          # step 9's 110 answers again, with cache (~3 min)
+
+# step 12: Llama-style architecture (needs: pip install safetensors tokenizers)
+python steps/12_llama_arch/parts_demo.py          # RMSNorm, RoPE, SwiGLU, GQA checked one by one (seconds)
+python steps/12_llama_arch/download_qwen3.py      # Qwen3-0.6B weights, 1.4 GB
+python steps/12_llama_arch/chat_qwen3.py          # Qwen3-0.6B running in my own code
+
+# step 13: my own BPE tokenizer (seconds)
+python steps/13_bpe/train_bpe.py
+
+# step 14: DPO preference tuning of the step 9 model with LoRA (~35 min, ~2.5 GB RAM)
+python steps/14_dpo/dpo_train.py
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -78,7 +89,10 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/09_instruction_finetuning` | Teaching GPT-2 medium (355M) to follow instructions, then grading its answers with Llama 3 |
 | `steps/10_lora` | LoRA written from scratch: the spam classifier and GPT-2 medium again, with 2.7x and 26x fewer trainable weights |
 | `steps/11_kv_cache` | A KV cache for faster generation: same tokens, 7.6x-9.7x faster |
-| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, peak-RAM meter, run logs |
+| `steps/12_llama_arch` | RMSNorm, RoPE, SwiGLU and grouped-query attention from scratch; Qwen3-0.6B's weights loaded into that code |
+| `steps/13_bpe` | A byte-level BPE tokenizer trained from scratch, compared with GPT-2's |
+| `steps/14_dpo` | DPO preference tuning with LoRA, and how it over-optimised |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, Qwen3 (Llama-style), BPE, DPO, peak-RAM meter, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -107,6 +121,10 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | KV cache, GPT-2 124M | `kv_benchmark.py --model 124M` | same 500 tokens; 114.4 s -> 15.1 s (7.6x); 72 KB of cache per token | `logs/kv_benchmark_124M.txt` |
 | KV cache, GPT-2 355M | `kv_benchmark.py --model 355M` | same 500 tokens; 322.6 s -> 33.2 s (9.7x); token 500 took 1,300 ms -> 71 ms | `logs/kv_benchmark_355M.txt` |
 | KV cache on step 9's answers | `kv_instruct_answers.py` | 110 / 110 answers identical; 9.2 -> 2.9 min | `logs/kv_instruct_answers.txt` |
+| Llama-style parts | `parts_demo.py` | RoPE score depends only on distance (+7.7215 at 5/2 and 105/102); GQA halves the KV cache (448 -> 224 KB/token) | `logs/llama_parts_demo.txt` |
+| Qwen3-0.6B in my code | `chat_qwen3.py` | 596M params, 3.12 GB peak RAM, ~10 tokens/s; "Jane Austen", "cumulonimbus", 7 x 12 = 84 all right | `logs/qwen3_chat.txt` |
+| My BPE tokenizer | `train_bpe.py` | 110 / 110 lossless; 2,000-token vocab: 3.01 bytes/token vs GPT-2's 3.76; Hindi falls back to 1 token per byte | `logs/bpe_train.txt` |
+| DPO | `dpo_train.py` | val reward accuracy 0% -> 87%, margin +3.38, chosen preferred 51% -> 73%; but answers turned into repeated "kindly... happy" text (over-optimisation) | `logs/dpo_train.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 

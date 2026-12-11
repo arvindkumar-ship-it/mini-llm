@@ -8,3 +8,5 @@ data/sms_spam/*
 !data/sms_spam/my_messages.csv
 # downloaded by steps/09_instruction_finetuning/prepare_data.py
 data/instruction-data.json
+# downloaded by steps/14_dpo/dpo_train.py
+data/instruction-data-with-preference.json
