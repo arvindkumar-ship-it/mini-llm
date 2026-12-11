@@ -1,0 +1,9 @@
+{
+ "answers": 110,
+ "identical": 110,
+ "minutes_kv": 2.900788752237956,
+ "minutes_step9_no_cache": 9.2,
+ "tokens_generated": 2596,
+ "peak_ram_gb": 3.327136993408203,
+ "different": []
+}

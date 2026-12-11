@@ -1,0 +1,10 @@
+# kv_instruct_answers  2026-12-12 00:30  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 8.2 GB
+step 9 answered these 110 instructions in 9.2 min without a cache (logs/instruct_generate.txt)
+answering with KV cache:   0%|          | 0/110 [00:00<?, ?it/s]answering with KV cache:   7%|7         | 8/110 [00:11<02:23,  1.41s/it]answering with KV cache:  17%|#7        | 19/110 [00:22<01:45,  1.15s/it]answering with KV cache:  26%|##6       | 29/110 [00:35<01:38,  1.21s/it]answering with KV cache:  34%|###3      | 37/110 [00:45<01:30,  1.24s/it]answering with KV cache:  42%|####1     | 46/110 [00:56<01:17,  1.21s/it]answering with KV cache:  42%|####1     | 46/110 [01:10<01:17,  1.21s/it]answering with KV cache:  48%|####8     | 53/110 [01:22<01:51,  1.95s/it]answering with KV cache:  55%|#####5    | 61/110 [01:33<01:26,  1.76s/it]answering with KV cache:  64%|######3   | 70/110 [01:44<01:03,  1.59s/it]answering with KV cache:  64%|######3   | 70/110 [02:00<01:03,  1.59s/it]answering with KV cache:  66%|######6   | 73/110 [02:03<01:21,  2.21s/it]answering with KV cache:  74%|#######3  | 81/110 [02:13<00:54,  1.88s/it]answering with KV cache:  81%|########  | 89/110 [02:23<00:35,  1.69s/it]answering with KV cache:  89%|########9 | 98/110 [02:34<00:18,  1.51s/it]answering with KV cache:  89%|########9 | 98/110 [02:50<00:18,  1.51s/it]answering with KV cache:  97%|#########7| 107/110 [02:51<00:04,  1.63s/it]answering with KV cache: 100%|##########| 110/110 [02:54<00:00,  1.58s/it]
+
+110 answers in 2.9 min with the KV cache  |  2,596 tokens generated  |  14.9 tokens/s
+step 9 without cache: 9.2 min  ->  3.2x faster (different day, same laptop: a rough comparison)
+identical to step 9's saved answers: 110 / 110
+peak RAM of this process: 3.33 GB
+# done in 2.96 min  ->  logs/kv_instruct_answers.txt

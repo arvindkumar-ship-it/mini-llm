@@ -1,0 +1,38 @@
+# kv_benchmark_124M  2026-12-12 00:22  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 8.2 GB  |  torch threads: 12
+model: GPT-2 124M  |  KV model shares weights: True
+prompt: 'Every effort moves you' (4 tokens)  ->  500 new tokens, greedy, no early stop
+
+same 500 tokens with and without cache: True
+no cache :  114.4 s  |    4.4 tokens/s  |  first token 22 ms, last token 515 ms
+KV cache :   15.1 s  |   33.1 tokens/s  |  first token 24 ms, last token 76 ms
+speed-up : 7.6x
+cache size for 503 tokens: 35.4 MB  (2 x 12 layers x 768 dims x 4 bytes = 72 KB per token)
+full 1,024-token context would need 72 MB of cache
+peak RAM of this process: 1.52 GB
+
+text (identical for both):
+Every effort moves you forward.
+
+The first step is to understand the importance of your work.
+
+The second step is to understand the importance of your work.
+
+The third step is to understand the importance of your work.
+
+The fourth step is to understand the importance of your work.
+
+The fifth step is to understand the importance of your work.
+
+The sixth step is to understand the importance of your work.
+
+The seventh step is to understand the importance of your work.
+
+The eighth step is to understand the importance of your work.
+
+The ninth step is to understand the importance of your work.
+
+The 
+
+chart -> logs/kv_benchmark_124M_steps.png
+# done in 2.23 min  ->  logs/kv_benchmark_124M.txt

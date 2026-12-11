@@ -1,0 +1,52 @@
+# kv_benchmark_355M  2026-12-12 00:24  |  python 3.13.15, torch 2.15.0+cpu  |  16 CPU threads, 15.6 GB RAM
+free RAM before start: 7.9 GB  |  torch threads: 12
+model: GPT-2 355M  |  KV model shares weights: True
+prompt: 'Every effort moves you' (4 tokens)  ->  500 new tokens, greedy, no early stop
+
+same 500 tokens with and without cache: True
+no cache :  322.6 s  |    1.6 tokens/s  |  first token 84 ms, last token 1300 ms
+KV cache :   33.2 s  |   15.1 tokens/s  |  first token 73 ms, last token 71 ms
+speed-up : 9.7x
+cache size for 503 tokens: 94.3 MB  (2 x 24 layers x 1024 dims x 4 bytes = 192 KB per token)
+full 1,024-token context would need 192 MB of cache
+peak RAM of this process: 3.41 GB
+
+text (identical for both):
+Every effort moves you forward, but you must be careful. You must not let your guard down. You must not let your guard down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down."
+
+"I will not let you down.
+
+chart -> logs/kv_benchmark_355M_steps.png
+# done in 6.09 min  ->  logs/kv_benchmark_355M.txt
