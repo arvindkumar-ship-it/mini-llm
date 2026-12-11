@@ -41,6 +41,11 @@ python steps/10_lora/lora_spam.py --rank 16 --alpha 16          # spam classifie
 python steps/10_lora/lora_instructions.py                       # GPT-2 medium with LoRA on all 24 blocks (~25 min)
 python steps/10_lora/lora_answer_and_score.py                   # 110 answers + Llama 3 grading (needs Ollama, ~10 min)
 python steps/10_lora/compare_lora.py                            # step 8/9 vs LoRA table and chart
+
+# step 11: KV cache
+python steps/11_kv_cache/kv_benchmark.py --model 124M --new_tokens 500   # with vs without cache (~2 min)
+python steps/11_kv_cache/kv_benchmark.py --model 355M --new_tokens 500   # (~6 min)
+python steps/11_kv_cache/kv_instruct_answers.py                          # step 9's 110 answers again, with cache (~3 min)
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -72,7 +77,8 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/08_spam_classifier` | Fine-tuning GPT-2 into a spam / not-spam classifier, and what changes with the starting weights |
 | `steps/09_instruction_finetuning` | Teaching GPT-2 medium (355M) to follow instructions, then grading its answers with Llama 3 |
 | `steps/10_lora` | LoRA written from scratch: the spam classifier and GPT-2 medium again, with 2.7x and 26x fewer trainable weights |
-| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, peak-RAM meter, run logs |
+| `steps/11_kv_cache` | A KV cache for faster generation: same tokens, 7.6x-9.7x faster |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, peak-RAM meter, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -98,6 +104,9 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | LoRA spam classifier | `lora_spam.py --rank 16` | 2,666,528 trainable (vs 7,090,946); test accuracy 97.00%; 10.2 MB file | `logs/lora_spam_r16.txt` |
 | LoRA instruction fine-tuning | `lora_instructions.py` | all 24 blocks, 7,898,384 trainable (26x fewer); val loss 0.654; 30.2 MB file; peak RAM 4.60 GB | `logs/lora_instruct.txt` |
 | Grading the LoRA answers | `lora_answer_and_score.py` | Llama 3 average 46.80 / 100 on 110 of 110; median 37 (one run, one judge) | `logs/lora_answer_and_score.txt` |
+| KV cache, GPT-2 124M | `kv_benchmark.py --model 124M` | same 500 tokens; 114.4 s -> 15.1 s (7.6x); 72 KB of cache per token | `logs/kv_benchmark_124M.txt` |
+| KV cache, GPT-2 355M | `kv_benchmark.py --model 355M` | same 500 tokens; 322.6 s -> 33.2 s (9.7x); token 500 took 1,300 ms -> 71 ms | `logs/kv_benchmark_355M.txt` |
+| KV cache on step 9's answers | `kv_instruct_answers.py` | 110 / 110 answers identical; 9.2 -> 2.9 min | `logs/kv_instruct_answers.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 
