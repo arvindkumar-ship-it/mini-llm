@@ -57,6 +57,18 @@ python steps/13_bpe/train_bpe.py
 
 # step 14: DPO preference tuning of the step 9 model with LoRA (~35 min, ~2.5 GB RAM)
 python steps/14_dpo/dpo_train.py
+
+# step 15: web app for Qwen3-on-my-code (Streamlit Community Cloud runs steps/15_deploy/streamlit_app.py from this repo)
+streamlit run steps/15_deploy/streamlit_app.py    # local test; needs: pip install streamlit huggingface_hub
+
+# step 17: RAG over my own NOTES.md files with BM25 (~2 min)
+python steps/17_rag/rag_eval.py
+
+# step 18: tool calling: calculator, letter counter, notes search (~2 min)
+python steps/18_tool_calling/tool_eval.py
+
+# step 19: agent loop with tools from my own MCP server (~3 min)
+python steps/19_agent/agent.py
 ```
 
 The seed is fixed (`torch.manual_seed(123)`), so you should get exactly these numbers:
@@ -92,7 +104,11 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/12_llama_arch` | RMSNorm, RoPE, SwiGLU and grouped-query attention from scratch; Qwen3-0.6B's weights loaded into that code |
 | `steps/13_bpe` | A byte-level BPE tokenizer trained from scratch, compared with GPT-2's |
 | `steps/14_dpo` | DPO preference tuning with LoRA, and how it over-optimised |
-| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, Qwen3 (Llama-style), BPE, DPO, peak-RAM meter, run logs |
+| `steps/15_deploy` | Chat app for Qwen3 on my code: Streamlit version (free) and a Hugging Face Space version (now needs PRO) |
+| `steps/17_rag` | Retrieval-augmented generation over this repo's notes: chunking + BM25 from scratch, evaluated question by question |
+| `steps/18_tool_calling` | Qwen3 writes tool calls, my loop runs them (safe calculator, letter count, notes search) and feeds results back |
+| `steps/19_agent` | An MCP server and client written from scratch (JSON-RPC over stdio) and an agent loop that discovers and chains tools |
+| `llm/` | The code the scripts share: data, attention, model, training, generation, GPT-2 weight loader, classification, instruction data, LoRA, KV cache, Qwen3 (Llama-style), BPE, DPO, RAG (BM25), tools, MCP client, peak-RAM meter, run logs |
 | `data/the-verdict.txt` | The entire training set: *The Verdict* by Edith Wharton (1908, public domain) |
 | `logs/` | The unedited logs from my runs (they show the file names the scripts had at the time) |
 
@@ -125,6 +141,9 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | Qwen3-0.6B in my code | `chat_qwen3.py` | 596M params, 3.12 GB peak RAM, ~10 tokens/s; "Jane Austen", "cumulonimbus", 7 x 12 = 84 all right | `logs/qwen3_chat.txt` |
 | My BPE tokenizer | `train_bpe.py` | 110 / 110 lossless; 2,000-token vocab: 3.01 bytes/token vs GPT-2's 3.76; Hindi falls back to 1 token per byte | `logs/bpe_train.txt` |
 | DPO | `dpo_train.py` | val reward accuracy 0% -> 87%, margin +3.38, chosen preferred 51% -> 73%; but answers turned into repeated "kindly... happy" text (over-optimisation) | `logs/dpo_train.txt` |
+| RAG over my notes | `rag_eval.py` | 12 questions about my runs: 0 / 12 right without retrieval, 4 / 12 with (5 by hand); answer in top-3 pieces 9 / 12 | `logs/rag_eval.txt` |
+| Tool calling | `tool_eval.py` | 1 / 8 right alone, 5 / 8 with tools; every tool call it made was correct, all 3 misses were "didn't call a tool" | `logs/tool_eval.txt` |
+| Agent + MCP | `agent.py` | 6 multi-step tasks, 11 tool calls via my MCP server: 2 / 6 solved (the script's check says 3; one was a false match) | `logs/agent_eval.txt` |
 
 To check the memorisation yourself, search the training data for the model's epoch 8-10 sentences:
 
