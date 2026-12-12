@@ -10,3 +10,5 @@ data/sms_spam/*
 data/instruction-data.json
 # downloaded by steps/14_dpo/dpo_train.py
 data/instruction-data-with-preference.json
+# downloaded and tokenized by steps/16_multi_gpu/prepare_tinystories.py (on Kaggle)
+data/tinystories/
