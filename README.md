@@ -6,7 +6,13 @@ trained on one short story in about 4 minutes on an Intel i5-12500H CPU.
 It learns to write fluent sentences, and then turns out to be reciting them from the book.
 This repo has the code, my training logs and the experiments that showed it.
 
-Blog post: [Building an LLM from Scratch](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-a0ded30fb26f) (covers steps 1-9)
+Blog series on Medium:
+- [Part 1: Building an LLM from Scratch](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-a0ded30fb26f) (steps 1-9)
+- [Part 2: smaller, faster, modern](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-part-2-smaller-faster-modern-2f674f6869df) (steps 10-13: LoRA, KV cache, Llama-style parts, BPE)
+- [Part 3: manners, muscle, and a public link](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-part-3-manners-muscle-and-a-public-link-a9a434dbae44) (steps 14-16: DPO, deployment, 2-GPU training)
+- [Part 4: from talker to agent](https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-part-4-from-talker-to-agent-fa1debdecb27) (steps 17-20: RAG, tool calling, MCP agent, GRPO)
+
+Live demo: [Qwen3-0.6B running on my own Llama-style code](https://arvind-qwen3-own-code.streamlit.app) (step 15)
 
 ## Run it
 
@@ -155,6 +161,7 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | DDP speed, 1 vs 2 T4 | `train_ddp.py --bench` | 17,281 -> 30,295 tokens/s: 1.75x faster, 88% scaling efficiency | `logs/ddp_bench_2gpu.txt` |
 | Pretraining on TinyStories | `train_ddp.py` | 77M params, 49M tokens in 28.4 min on 2x T4; train 1.730 / val 1.725 (step 5: 0.39 / 6.13) | `logs/ddp_train.txt` |
 | RAG over my notes | `rag_eval.py` | 12 questions about my runs: 0 / 12 right without retrieval, 4 / 12 with (5 by hand); answer in top-3 pieces 9 / 12 | `logs/rag_eval.txt` |
+| Live web app | `streamlit_app.py` | Qwen3-0.6B on my code in bfloat16 on Streamlit's free 2-core server: loads in 7.4 s, ~4 tokens/s ([link](https://arvind-qwen3-own-code.streamlit.app)) | `steps/15_deploy/NOTES.md` |
 | Tool calling | `tool_eval.py` | 1 / 8 right alone, 5 / 8 with tools; every tool call it made was correct, all 3 misses were "didn't call a tool" | `logs/tool_eval.txt` |
 | Agent + MCP | `agent.py` | 6 multi-step tasks, 11 tool calls via my MCP server: 2 / 6 solved (the script's check says 3; one was a false match) | `logs/agent_eval.txt` |
 | GRPO | `grpo_train.py` | 20 steps, 160 samples, only 6 problems gave a gradient: held-out accuracy 0% -> 30%, `Answer: N` format 0% -> 43% (mostly learned to finish within 96 tokens) | `logs/grpo_train.txt` |
