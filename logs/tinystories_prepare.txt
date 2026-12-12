@@ -1,0 +1,10 @@
+# tinystories_prepare  2026-12-12 05:34  |  python 3.13.16, torch 2.11.0+cu130  |  4 CPU threads, 31.3 GB RAM
+TinyStoriesV2-GPT4-train.txt: 300 MB in 5 s
+TinyStoriesV2-GPT4-valid.txt: 21 MB in 1 s
+  384,130 stories -> 76,466,548 tokens in 41 s
+  27,630 stories -> 5,469,024 tokens in 3 s
+
+saved to /kaggle/working/mini-llm/data/tinystories: train 76,466,548 tokens (384,130 stories), val 5,469,024 tokens (27,630 stories)
+for scale: The Verdict (step 5) was 5,145 tokens; this is 14,862x more
+example story: u don't have to be scared of the loud dog, I'll protect you". The mole felt so safe with the little girl. She was very kind and the mole soon came to trust her. He leaned against her and she kept him safe. The mole had found his best friend.
+# done in 1.00 min  ->  logs/tinystories_prepare.txt

@@ -1,0 +1,123 @@
+{
+ "cfg": {
+  "vocab_size": 50257,
+  "context_length": 256,
+  "emb_dim": 512,
+  "n_heads": 8,
+  "n_layers": 8,
+  "drop_rate": 0.0,
+  "qkv_bias": false
+ },
+ "params": 76802048,
+ "gpus": 2,
+ "steps": 3000,
+ "tokens_per_step": 16384,
+ "minutes": 28.359435307979584,
+ "peak_gpu_gb": 6.260169982910156,
+ "history": [
+  {
+   "step": 250,
+   "tokens": 4096000,
+   "train": 5.216172466278076,
+   "val": 3.3989319801330566,
+   "minutes": 2.3384339729944865
+  },
+  {
+   "step": 500,
+   "tokens": 8192000,
+   "train": 2.9835953373908994,
+   "val": 2.684321403503418,
+   "minutes": 4.704599197705587
+  },
+  {
+   "step": 750,
+   "tokens": 12288000,
+   "train": 2.5144832291603088,
+   "val": 2.3768365383148193,
+   "minutes": 7.072720889250437
+  },
+  {
+   "step": 1000,
+   "tokens": 16384000,
+   "train": 2.279028371095657,
+   "val": 2.18701434135437,
+   "minutes": 9.436280556519826
+  },
+  {
+   "step": 1250,
+   "tokens": 20480000,
+   "train": 2.125328815937042,
+   "val": 2.062330722808838,
+   "minutes": 11.799331804116568
+  },
+  {
+   "step": 1500,
+   "tokens": 24576000,
+   "train": 2.003811197280884,
+   "val": 2.0176782608032227,
+   "minutes": 14.164224004745483
+  },
+  {
+   "step": 1750,
+   "tokens": 28672000,
+   "train": 1.931502863407135,
+   "val": 1.9098358154296875,
+   "minutes": 16.529436572392783
+  },
+  {
+   "step": 2000,
+   "tokens": 32768000,
+   "train": 1.8616873631477355,
+   "val": 1.830440878868103,
+   "minutes": 18.89530574878057
+  },
+  {
+   "step": 2250,
+   "tokens": 36864000,
+   "train": 1.8200791006088257,
+   "val": 1.8221241235733032,
+   "minutes": 21.26275206009547
+  },
+  {
+   "step": 2500,
+   "tokens": 40960000,
+   "train": 1.7791601130962371,
+   "val": 1.772870421409607,
+   "minutes": 23.62872844139735
+  },
+  {
+   "step": 2750,
+   "tokens": 45056000,
+   "train": 1.7494823553562164,
+   "val": 1.7698115110397339,
+   "minutes": 25.99346729516983
+  },
+  {
+   "step": 3000,
+   "tokens": 49152000,
+   "train": 1.7304069433212281,
+   "val": 1.7247459888458252,
+   "minutes": 28.359428449471793
+  }
+ ],
+ "samples": [
+  {
+   "prompt": "Once upon a time, there was a little dog named",
+   "text": "Once upon a time, there was a little dog named Max. Max loved to play outside. One day, he went out to play in the sun and it started to rain. Max was very happy and started to run around the yard.\nAs Max played, the sun began to set. He met a big tree. The tree was not like the sun! It was full of bright colors. Max thought it was interesting because it was so cool and nice. Max wanted to tell his friend, the wise owl, about the tree.\nThe next day, Max went to the tree with a secret spot to rest. He sat under the tree and",
+   "copied_8grams": 17,
+   "total_8grams": 95
+  },
+  {
+   "prompt": "Lily wanted to bake a cake, but",
+   "text": "Lily wanted to bake a cake, but she knew it would be okay to make her own.\nThe next day, Lily and her mommy played with the toys. They had a lot of fun making things together. They learned that sharing is better than being a king, and he could eat his vegetables instead.",
+   "copied_8grams": 7,
+   "total_8grams": 40
+  },
+  {
+   "prompt": "The sun was hot, so Tom and his sister",
+   "text": "The sun was hot, so Tom and his sister looked at each other. Then, they went to find another spot. They found a big, hot sun. The sun was shining and the sunshine was cool. Tom and Lily were happy to have a new friend. They played in the sun all day, and they always took care of their favorite place.",
+   "copied_8grams": 8,
+   "total_8grams": 45
+  }
+ ]
+}

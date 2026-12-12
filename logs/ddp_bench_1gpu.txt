@@ -1,0 +1,8 @@
+# ddp_bench_1gpu  2026-12-12 05:35  |  python 3.13.16, torch 2.11.0+cu130  |  4 CPU threads, 31.3 GB RAM
+devices: 1 x [Tesla T4]  |  backend nccl  |  float16 autocast
+model: my GPTModel, 8 layers, 512 dims, 8 heads, context 256  ->  76,802,048 parameters
+data: 76,466,548 training tokens, 5,469,024 validation tokens
+batch: 16 sequences x 256 tokens x 2 accumulation x 1 GPU(s) = 8,192 tokens per optimizer step  |  60 steps  |  peak lr 0.0006, warmup 200
+
+BENCH 1 GPU(s): 50 steps in 23.7 s  ->  17,281 tokens/s in total, 17,281 per GPU  |  peak GPU memory 6.26 GB on GPU 0
+# done in 0.57 min  ->  logs/ddp_bench_1gpu.txt
