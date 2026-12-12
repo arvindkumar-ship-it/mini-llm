@@ -61,6 +61,12 @@ python steps/14_dpo/dpo_train.py
 # step 15: web app for Qwen3-on-my-code (Streamlit Community Cloud runs steps/15_deploy/streamlit_app.py from this repo)
 streamlit run steps/15_deploy/streamlit_app.py    # local test; needs: pip install streamlit huggingface_hub
 
+# step 16: pretraining on 2 GPUs with DDP (run on Kaggle, GPU T4 x2; not on the laptop)
+python steps/16_multi_gpu/prepare_tinystories.py                                     # 300 MB of TinyStories -> 76M tokens
+torchrun --standalone --nproc_per_node=1 steps/16_multi_gpu/train_ddp.py --bench     # 1-GPU speed
+torchrun --standalone --nproc_per_node=2 steps/16_multi_gpu/train_ddp.py --bench     # 2-GPU speed
+torchrun --standalone --nproc_per_node=2 steps/16_multi_gpu/train_ddp.py             # 3,000 steps, ~30 min
+
 # step 17: RAG over my own NOTES.md files with BM25 (~2 min)
 python steps/17_rag/rag_eval.py
 
@@ -108,6 +114,7 @@ I ran it three times (4.27, 4.35 and 4.36 minutes); every loss and every sentenc
 | `steps/13_bpe` | A byte-level BPE tokenizer trained from scratch, compared with GPT-2's |
 | `steps/14_dpo` | DPO preference tuning with LoRA, and how it over-optimised |
 | `steps/15_deploy` | Chat app for Qwen3 on my code: Streamlit version (free) and a Hugging Face Space version (now needs PRO) |
+| `steps/16_multi_gpu` | My GPT pretrained from scratch on TinyStories on 2 GPUs: DDP, fp16, gradient accumulation, cosine LR |
 | `steps/17_rag` | Retrieval-augmented generation over this repo's notes: chunking + BM25 from scratch, evaluated question by question |
 | `steps/18_tool_calling` | Qwen3 writes tool calls, my loop runs them (safe calculator, letter count, notes search) and feeds results back |
 | `steps/19_agent` | An MCP server and client written from scratch (JSON-RPC over stdio) and an agent loop that discovers and chains tools |
@@ -145,6 +152,8 @@ Each `steps/` folder has a `NOTES.md` with the concepts behind that step.
 | Qwen3-0.6B in my code | `chat_qwen3.py` | 596M params, 3.12 GB peak RAM, ~10 tokens/s; "Jane Austen", "cumulonimbus", 7 x 12 = 84 all right | `logs/qwen3_chat.txt` |
 | My BPE tokenizer | `train_bpe.py` | 110 / 110 lossless; 2,000-token vocab: 3.01 bytes/token vs GPT-2's 3.76; Hindi falls back to 1 token per byte | `logs/bpe_train.txt` |
 | DPO | `dpo_train.py` | val reward accuracy 0% -> 87%, margin +3.38, chosen preferred 51% -> 73%; but answers turned into repeated "kindly... happy" text (over-optimisation) | `logs/dpo_train.txt` |
+| DDP speed, 1 vs 2 T4 | `train_ddp.py --bench` | 17,281 -> 30,295 tokens/s: 1.75x faster, 88% scaling efficiency | `logs/ddp_bench_2gpu.txt` |
+| Pretraining on TinyStories | `train_ddp.py` | 77M params, 49M tokens in 28.4 min on 2x T4; train 1.730 / val 1.725 (step 5: 0.39 / 6.13) | `logs/ddp_train.txt` |
 | RAG over my notes | `rag_eval.py` | 12 questions about my runs: 0 / 12 right without retrieval, 4 / 12 with (5 by hand); answer in top-3 pieces 9 / 12 | `logs/rag_eval.txt` |
 | Tool calling | `tool_eval.py` | 1 / 8 right alone, 5 / 8 with tools; every tool call it made was correct, all 3 misses were "didn't call a tool" | `logs/tool_eval.txt` |
 | Agent + MCP | `agent.py` | 6 multi-step tasks, 11 tool calls via my MCP server: 2 / 6 solved (the script's check says 3; one was a false match) | `logs/agent_eval.txt` |
